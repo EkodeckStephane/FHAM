@@ -1,0 +1,32 @@
+{
+  "table": "tab_transport_pilot.tex",
+  "table_path": "FHAM_Elsevier_SPIC/01_MAIN_MANUSCRIPT/02_REVISION_SOURCE/tab_transport_pilot.tex",
+  "table_sha256": "642973653cd1a36b72036495e673fc70ff16bf5784f5a8ddfed5a52fb0e9244f",
+  "audit_date": "2026-11-24",
+  "audit_type": "aggregate_csv_crosswalk",
+  "audit_status": "Four summary rows and metrics/denominators cross-checked against report; positive captures are synthetic; PCAP background external.",
+  "input_files": [
+    "results/traffic_transport_pilot.csv",
+    "results/traffic_transport_protocol_checks.csv",
+    "results/traffic_transport_positive_flows.csv",
+    "results/nonvpn_tcp_capture_flows.csv",
+    "results/nonvpn_trace_baseline.csv"
+  ],
+  "input_sha256": {
+    "results/traffic_transport_pilot.csv": "123edbb3ee093530d05a7b537cfbc44209b489e1a4ea05fb534cf85e7aab7866",
+    "results/traffic_transport_protocol_checks.csv": "a72452e5158bf8ee009f9d856cccbd59e961fc591eb0a56544fa0a46e1c476b1",
+    "results/traffic_transport_positive_flows.csv": "18c3d4febb93dfe6ab68954a63a34eb314272305eb306f2675838587a216eaf5",
+    "results/nonvpn_tcp_capture_flows.csv": "926eb8e3e97bbc6d3e15051be6caedde332c5e0082e21f2d47a61333afda7841",
+    "results/nonvpn_trace_baseline.csv": "ddc2cd81a4552dfe480567c049b85c20c1db1e34c825fd0bbf7e2718006d0771"
+  },
+  "supporting_files": [
+    "reports/traffic_transport_pilot.md",
+    "scripts/traffic_transport_pilot.py"
+  ],
+  "supporting_sha256": {
+    "reports/traffic_transport_pilot.md": "b9f4fe2cea574c669a4fc4607ce79c2ae55f44d343221f8e03c2532144d76d9f",
+    "scripts/traffic_transport_pilot.py": "f601b43b2955ba7e0afc76ea82ab4f673d502ef86f46a5670460c6b3d89a10bf"
+  },
+  "protocol_files": [],
+  "rendered_by": "No new table generator; retained TeX was crosswalked to the stated aggregate outputs and report."
+}

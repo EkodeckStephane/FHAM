@@ -1,0 +1,28 @@
+{
+  "table": "tab_nonvpn_signature_baseline.tex",
+  "table_path": "FHAM_Elsevier_SPIC/01_MAIN_MANUSCRIPT/02_REVISION_SOURCE/tab_nonvpn_signature_baseline.tex",
+  "table_sha256": "2444853f26752eea98a46e026c5d8e56a557e28f492d866c202ac4e4b1a40098",
+  "audit_date": "2026-11-24",
+  "audit_type": "aggregate_csv_crosswalk",
+  "audit_status": "109 files, packet sum, marker totals, 9-file union and FHMS+01 count independently recomputed from aggregates.",
+  "input_files": [
+    "results/nonvpn_trace_baseline.csv",
+    "results/nonvpn_marker_occurrences.csv",
+    "results/nonvpn_tcp_capture_flows.csv"
+  ],
+  "input_sha256": {
+    "results/nonvpn_trace_baseline.csv": "ddc2cd81a4552dfe480567c049b85c20c1db1e34c825fd0bbf7e2718006d0771",
+    "results/nonvpn_marker_occurrences.csv": "0bf891f0ffeb4c10d56dce7dce94f3fab8a92b9a1cd4ff12797602f7e6e30239",
+    "results/nonvpn_tcp_capture_flows.csv": "926eb8e3e97bbc6d3e15051be6caedde332c5e0082e21f2d47a61333afda7841"
+  },
+  "supporting_files": [
+    "reports/nonvpn_signature_baseline.md",
+    "scripts/analyze_nonvpn_traces.py"
+  ],
+  "supporting_sha256": {
+    "reports/nonvpn_signature_baseline.md": "7bd4f1def714bfbfc46e4bc65e2c3eca6ffa1fff1131a1ca75fac73d816108c5",
+    "scripts/analyze_nonvpn_traces.py": "1d537f8d9518db102c8b1aa557453faaed00deb023935fda42fb0424f5ab7b19"
+  },
+  "protocol_files": [],
+  "rendered_by": "No new table generator; retained TeX was crosswalked to the stated aggregate outputs and report."
+}

@@ -1,0 +1,46 @@
+{
+  "table": "tab_schannel_tls_padding.tex",
+  "table_path": "FHAM_Elsevier_SPIC/01_MAIN_MANUSCRIPT/02_REVISION_SOURCE/tab_schannel_tls_padding.tex",
+  "table_sha256": "a378eff3505aab9316a283ac6c729c6c2a5c1e544598f21dace681c135c40932",
+  "audit_date": "2026-11-24",
+  "audit_type": "fold_summary_crosswalk",
+  "audit_status": "Table profiles cross-checked against CV summaries; templates use 31 groups and evaluation uses disjoint 60 captures.",
+  "input_files": [
+    "results/schannel_tls12_detectability_cv.csv",
+    "results/schannel_tls12_eval60_cv.csv",
+    "results/shaped_tls12_detectability_cv.csv",
+    "results/schannel_tls_flows_rep1.csv",
+    "results/schannel_tls_flows_rep2.csv",
+    "results/schannel_tls_flows_rep3.csv",
+    "results/schannel_shaped_tls_flows_rep1.csv",
+    "results/schannel_shaped_tls_flows_rep2.csv",
+    "results/schannel_shaped_tls_flows_rep3.csv",
+    "results/nonvpn_tls_flow_features_eval.csv",
+    "results/nonvpn_tls_shape_template_groups.txt"
+  ],
+  "input_sha256": {
+    "results/schannel_tls12_detectability_cv.csv": "2802e3d81ce28f6a10915fd567d8bb852b388da1cbfdbc430aa795f2716493a0",
+    "results/schannel_tls12_eval60_cv.csv": "846c0a220f90ba11cc88a81ee00ace175692be46ca4609584896b9867a78ec13",
+    "results/shaped_tls12_detectability_cv.csv": "b0ad4e9b1302b65838f8a8d51635dd9c380b74a55ed4cbe1f015fcb5b5a7e6fa",
+    "results/schannel_tls_flows_rep1.csv": "eda0209cbd6468cd8ebe7988040542c6c8d7d2c983e9e3bb1fbfbf952c8f8fe9",
+    "results/schannel_tls_flows_rep2.csv": "2554e6093e7a5fde3c09c506aad1d2debf4b73be5f252b080e2cd73bfe52839f",
+    "results/schannel_tls_flows_rep3.csv": "1a1c61a191598ff18f0271932ad8fe87e22bd3758c626f95c822dbc58c1967b5",
+    "results/schannel_shaped_tls_flows_rep1.csv": "d431b4626134fc9322dab17517b072f9905f697542ee74d09492e0137c754145",
+    "results/schannel_shaped_tls_flows_rep2.csv": "9f509a9c3b549f88e03632d75a524eca732f88478c01609d0d586ef041cad785",
+    "results/schannel_shaped_tls_flows_rep3.csv": "e5a523450aa093d272665de2b4296e7a10a1716d83571e274ed7de47e76f56b7",
+    "results/nonvpn_tls_flow_features_eval.csv": "c3158d560fe060dae5b6a7875e8262d087e780646b9d3bf3f42b90a3905ffd49",
+    "results/nonvpn_tls_shape_template_groups.txt": "3cc808005dd680dfd105b2a8d42f31a40e73851cf1f91171d701675b5beaa130"
+  },
+  "supporting_files": [
+    "reports/schannel_tls_padding_pilot.md",
+    "scripts/socket_schannel_detectability_pilot.py",
+    "scripts/evaluate_nonvpn_tls_detectability.py"
+  ],
+  "supporting_sha256": {
+    "reports/schannel_tls_padding_pilot.md": "b0f2d01f914c3751ae133a2c97f8c7348b180d6e85578863e374056f4a174d6e",
+    "scripts/socket_schannel_detectability_pilot.py": "c0bf1a15964c93246dd5f3e65ba4fa9372a868f5cccd99d595dac715d54ad009",
+    "scripts/evaluate_nonvpn_tls_detectability.py": "b910155cf5b1f68161acf8bb0004a86e420fe76ec11eb42a98045b4ad83eabb6"
+  },
+  "protocol_files": [],
+  "rendered_by": "No new table generator; retained TeX was crosswalked to the stated aggregate outputs and report."
+}

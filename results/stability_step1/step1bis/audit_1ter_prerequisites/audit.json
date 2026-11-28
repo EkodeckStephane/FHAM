@@ -1,0 +1,313 @@
+{
+  "V1": {
+    "status": "resolved_from_existing_evidence",
+    "profiles_compared": [
+      12,
+      24,
+      36,
+      48
+    ],
+    "methods": [
+      "S0",
+      "S3 lambda=0.5"
+    ],
+    "eligible_profiles": [
+      12
+    ],
+    "selected_profiles_for_F2": [
+      12
+    ],
+    "interpretation": "All four profiles were compared with stability weighting S3; only L=12 met feasibility/cost eligibility. This supports the profile screen as preregistered; S2 empirical scores were not the screen method."
+  },
+  "V2": {
+    "status": "code_confirmed",
+    "normalized_residual": true,
+    "B": 2,
+    "cost": "lambda*abs(delta)/B + (1-lambda)*(1-stability)",
+    "threshold_heuristic": "For a one-symbol one-step trade, compare lambda/B with 1-lambda, giving lambda=B/(B+1)=2/3 for B=2. This is not a global theorem because assignment exchanges can couple symbols."
+  },
+  "V2_message_level": {
+    "0.75": {
+      "messages": 4800,
+      "D1_equal_to_S0_count": 4800,
+      "D1_equal_to_S0_all": true
+    },
+    "0.9": {
+      "messages": 4800,
+      "D1_equal_to_S0_count": 4800,
+      "D1_equal_to_S0_all": true
+    }
+  },
+  "V3": {
+    "accuracy": {
+      "paired_message_path_rows": 67200,
+      "lambda_075_equals_090_count": 66704,
+      "lambda_075_equals_090_all": false,
+      "mean_absolute_difference": 4.762934101051279e-05,
+      "maximum_absolute_difference": 0.011363636363636409
+    },
+    "exact": {
+      "paired_message_path_rows": 67200,
+      "lambda_075_equals_090_count": 67200,
+      "lambda_075_equals_090_all": true,
+      "mean_absolute_difference": 0.0,
+      "maximum_absolute_difference": 0.0
+    },
+    "D1": {
+      "0.75": {
+        "messages": 4800,
+        "D1_equal_to_S0_count": 4800,
+        "D1_equal_to_S0_all": true
+      },
+      "0.9": {
+        "messages": 4800,
+        "D1_equal_to_S0_count": 4800,
+        "D1_equal_to_S0_all": true
+      }
+    }
+  },
+  "V4_Q0": {
+    "status": "available_in_existing_profile_stage",
+    "rows": [
+      {
+        "corpus": "BOWS2",
+        "method": "S0",
+        "transform": "crop5",
+        "covers": 100,
+        "accuracy": 0.346888403351961,
+        "feasibility": 1.0
+      },
+      {
+        "corpus": "BOWS2",
+        "method": "S0",
+        "transform": "jpeg75",
+        "covers": 100,
+        "accuracy": 0.2185975862303329,
+        "feasibility": 1.0
+      },
+      {
+        "corpus": "BOWS2",
+        "method": "S0",
+        "transform": "noise2",
+        "covers": 100,
+        "accuracy": 0.29828726352019497,
+        "feasibility": 1.0
+      },
+      {
+        "corpus": "BOWS2",
+        "method": "S0",
+        "transform": "resize0.8",
+        "covers": 100,
+        "accuracy": 0.4144441030133962,
+        "feasibility": 1.0
+      },
+      {
+        "corpus": "BOWS2",
+        "method": "S0",
+        "transform": "rotate1",
+        "covers": 100,
+        "accuracy": 0.5053124567193403,
+        "feasibility": 1.0
+      },
+      {
+        "corpus": "BOWS2",
+        "method": "S3",
+        "transform": "crop5",
+        "covers": 100,
+        "accuracy": 0.7078946523508356,
+        "feasibility": 1.0
+      },
+      {
+        "corpus": "BOWS2",
+        "method": "S3",
+        "transform": "jpeg75",
+        "covers": 100,
+        "accuracy": 0.5312277476636256,
+        "feasibility": 1.0
+      },
+      {
+        "corpus": "BOWS2",
+        "method": "S3",
+        "transform": "noise2",
+        "covers": 100,
+        "accuracy": 0.6789997930992727,
+        "feasibility": 1.0
+      },
+      {
+        "corpus": "BOWS2",
+        "method": "S3",
+        "transform": "resize0.8",
+        "covers": 100,
+        "accuracy": 0.6451128893856953,
+        "feasibility": 1.0
+      },
+      {
+        "corpus": "BOWS2",
+        "method": "S3",
+        "transform": "rotate1",
+        "covers": 100,
+        "accuracy": 0.7870695380983419,
+        "feasibility": 1.0
+      },
+      {
+        "corpus": "LFW",
+        "method": "S0",
+        "transform": "crop5",
+        "covers": 100,
+        "accuracy": 0.3453759896458973,
+        "feasibility": 0.95125
+      },
+      {
+        "corpus": "LFW",
+        "method": "S0",
+        "transform": "jpeg75",
+        "covers": 100,
+        "accuracy": 0.030033484216956074,
+        "feasibility": 0.95125
+      },
+      {
+        "corpus": "LFW",
+        "method": "S0",
+        "transform": "noise2",
+        "covers": 100,
+        "accuracy": 0.02635024880947699,
+        "feasibility": 0.95125
+      },
+      {
+        "corpus": "LFW",
+        "method": "S0",
+        "transform": "resize0.8",
+        "covers": 100,
+        "accuracy": 0.32908592780575874,
+        "feasibility": 0.95125
+      },
+      {
+        "corpus": "LFW",
+        "method": "S0",
+        "transform": "rotate1",
+        "covers": 100,
+        "accuracy": 0.5441061722403072,
+        "feasibility": 0.95125
+      },
+      {
+        "corpus": "LFW",
+        "method": "S3",
+        "transform": "crop5",
+        "covers": 100,
+        "accuracy": 0.6771440241227462,
+        "feasibility": 0.95125
+      },
+      {
+        "corpus": "LFW",
+        "method": "S3",
+        "transform": "jpeg75",
+        "covers": 100,
+        "accuracy": 0.15076726366581397,
+        "feasibility": 0.95125
+      },
+      {
+        "corpus": "LFW",
+        "method": "S3",
+        "transform": "noise2",
+        "covers": 100,
+        "accuracy": 0.09887836523072346,
+        "feasibility": 0.95125
+      },
+      {
+        "corpus": "LFW",
+        "method": "S3",
+        "transform": "resize0.8",
+        "covers": 100,
+        "accuracy": 0.5536160066185806,
+        "feasibility": 0.95125
+      },
+      {
+        "corpus": "LFW",
+        "method": "S3",
+        "transform": "rotate1",
+        "covers": 100,
+        "accuracy": 0.7497023304816837,
+        "feasibility": 0.95125
+      }
+    ]
+  },
+  "V4_bit_flip_histogram": {
+    "status": "not_stored_in_1bis_raw_outputs",
+    "available_columns": [
+      "accuracy",
+      "corpus",
+      "cover",
+      "cover_sha256",
+      "exact",
+      "family",
+      "filter_q",
+      "lambda",
+      "message_index",
+      "method",
+      "n_correct",
+      "n_symbols",
+      "path",
+      "profile",
+      "source_length",
+      "split",
+      "transform"
+    ],
+    "note": "The F2 rows store recovered-byte accuracy/exactness, not per-hash XOR bits or comparison margins at each flip. Per protocol, new BOWS2-D measurements belong to Step 2 and require the 1ter GO."
+  },
+  "V5_P2_paired_deltas": [
+    {
+      "method": "S2",
+      "lambda": 0.5,
+      "transform": "rotate1",
+      "mean": 0.3456542368744748,
+      "ci95_low": 0.3330050055749214,
+      "ci95_high": 0.3585259201291778,
+      "covers": 200
+    },
+    {
+      "method": "S2",
+      "lambda": 0.5,
+      "transform": "crop5",
+      "mean": 0.3142043089373879,
+      "ci95_low": 0.30366966181997973,
+      "ci95_high": 0.32479204152918073,
+      "covers": 200
+    },
+    {
+      "method": "S2",
+      "lambda": 0.75,
+      "transform": "rotate1",
+      "mean": 0.32936274394787596,
+      "ci95_low": 0.31742557744699457,
+      "ci95_high": 0.3417798832310508,
+      "covers": 200
+    },
+    {
+      "method": "S2",
+      "lambda": 0.75,
+      "transform": "crop5",
+      "mean": 0.2986210106145453,
+      "ci95_low": 0.2884713087914056,
+      "ci95_high": 0.30887958571016716,
+      "covers": 200
+    },
+    {
+      "method": "S2",
+      "lambda": 0.9,
+      "transform": "rotate1",
+      "mean": 0.3293660574446613,
+      "ci95_low": 0.3174206663563684,
+      "ci95_high": 0.3417801599094076,
+      "covers": 200
+    },
+    {
+      "method": "S2",
+      "lambda": 0.9,
+      "transform": "crop5",
+      "mean": 0.2986173579774983,
+      "ci95_low": 0.28846673914247845,
+      "ci95_high": 0.3088724036749259,
+      "covers": 200
+    }
+  ]
+}

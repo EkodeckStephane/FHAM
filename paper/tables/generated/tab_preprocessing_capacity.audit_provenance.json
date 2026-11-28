@@ -1,0 +1,34 @@
+{
+  "table": "tab_preprocessing_capacity.tex",
+  "table_path": "FHAM_Elsevier_SPIC/01_MAIN_MANUSCRIPT/02_REVISION_SOURCE/tab_preprocessing_capacity.tex",
+  "table_sha256": "bc70940fbdf413b037df3247708789a92122fd3470c64fbbd40b8b8fc5742904",
+  "audit_date": "2026-11-24",
+  "audit_type": "aggregate_csv_crosswalk",
+  "audit_status": "Rows cross-checked for block size 12, message families, none/zlib9 and B=2/4/8; 600 LFW cases and 33 scene cases per family.",
+  "input_files": [
+    "results/revision_ablation/stress_faces_parameters_dspectral_b12-36_n200_t3_iall.csv",
+    "results/revision_ablation/stress_faces_parameters_dspectral_b12-36_n200_t3_iall_raw.csv",
+    "results/revision_ablation/stress_faces_parameters_dspectral_b12-36_n200_t3_iall_provenance.json",
+    "results/revision_ablation/stress_nonface_holdout_parameters_dspectral_b12-18-24_n200_t3_iall.csv",
+    "results/revision_ablation/stress_nonface_holdout_parameters_dspectral_b12-18-24_n200_t3_iall_raw.csv",
+    "results/revision_ablation/stress_nonface_holdout_parameters_dspectral_b12-18-24_n200_t3_iall_provenance.json"
+  ],
+  "input_sha256": {
+    "results/revision_ablation/stress_faces_parameters_dspectral_b12-36_n200_t3_iall.csv": "49c5381cbb145c24746fcffae7c8689ffd0327fa82d4a6cfc92dbf9f438cb663",
+    "results/revision_ablation/stress_faces_parameters_dspectral_b12-36_n200_t3_iall_raw.csv": "497660757f153251504aa0be3414b8a743916279e1413d3bfdecf67ec7ad5b7c",
+    "results/revision_ablation/stress_faces_parameters_dspectral_b12-36_n200_t3_iall_provenance.json": "d2f0ee2583aa5cf5d954e7774bb7d80585ceb3076a15cecb4f2b0ed8f6f532c8",
+    "results/revision_ablation/stress_nonface_holdout_parameters_dspectral_b12-18-24_n200_t3_iall.csv": "75bedb9a474071d8f145f34ba113150abf189e8a581bf26199b319f768a3ae70",
+    "results/revision_ablation/stress_nonface_holdout_parameters_dspectral_b12-18-24_n200_t3_iall_raw.csv": "ea73065140d78e68816fe8c655232a1e8ffee95a252a4d463ce25e39ad8e96b8",
+    "results/revision_ablation/stress_nonface_holdout_parameters_dspectral_b12-18-24_n200_t3_iall_provenance.json": "de722f82526b6431e0bbe48777bc35694bda553acbae0276fb5f547d4b852b50"
+  },
+  "supporting_files": [
+    "reports/revision_ablation/ablation_findings.md",
+    "scripts/parameter_ablation_revision.py"
+  ],
+  "supporting_sha256": {
+    "reports/revision_ablation/ablation_findings.md": "516cc1eaaa9f53a303481dba68d26db4141ed94fdcaa57d49c2b3098cbd75a43",
+    "scripts/parameter_ablation_revision.py": "a028924fa315942e11a4d3b42a1fbe0f4b417799fc51a608ddf8842fdfee2b7e"
+  },
+  "protocol_files": [],
+  "rendered_by": "No new table generator; retained TeX was crosswalked to the stated aggregate outputs and report."
+}

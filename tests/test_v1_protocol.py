@@ -100,6 +100,27 @@ def test_v1_record_round_trip_and_frozen_lengths(mode):
         assert len(record) < 396
 
 
+def test_v1_rejects_noncanonical_slots_and_directory_mismatches():
+    record, slots, key, sid, cat_hash, params, inner = record_fixture(RECORD_R1)
+    invalid_location = list(slots)
+    invalid_location[1] = pack_slot(token=2047, delta=0)
+    with pytest.raises(ValueError, match="outside the declared image grid"):
+        pack_record(
+            inner_header=inner, slots=invalid_location, key=key,
+            session_id=sid, sequence=0, mode=RECORD_R1, epoch=7,
+            catalog_hash=cat_hash, params=params, nonce=bytes(range(12)),
+        )
+
+    invalid_count = list(slots)
+    invalid_count[1] = pack_slot(erasure=True)
+    with pytest.raises(ValueError, match="placed count"):
+        pack_record(
+            inner_header=inner, slots=invalid_count, key=key,
+            session_id=sid, sequence=0, mode=RECORD_R1, epoch=7,
+            catalog_hash=cat_hash, params=params, nonce=bytes(range(12)),
+        )
+
+
 def test_v1_rejects_wrong_catalogue_epoch_parameters_and_session():
     record, _, key, sid, cat_hash, params, _ = record_fixture(RECORD_R1)
     contexts = [

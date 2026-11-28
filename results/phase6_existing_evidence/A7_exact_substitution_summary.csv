@@ -1,0 +1,6 @@
+family,candidates,A6_B4_feasible,A7_B0_feasible,A6_to_A7_failures,A7_only_successes
+adversarial_repeated,2500,2500,1336,1164,0
+natural_text,2500,2335,39,2296,0
+printable_ascii,2500,2434,129,2305,0
+uniform_bytes,2500,2473,142,2331,0
+ALL,10000,9742,1646,8096,0

@@ -3,7 +3,6 @@ from functools import lru_cache
 from math import ceil, comb, log2
 
 import numpy as np
-from PIL import Image
 
 
 @dataclass(frozen=True)
@@ -56,10 +55,16 @@ class WysawisMethod:
     def __init__(self):
         self.image_shape = None
         self.useful_blocks = {}
+        self._index_source_image = None
+        self._index_source_snapshot = None
 
     def build_index(self, image):
+        image = np.asarray(image)
+        if image.ndim != 2:
+            raise ValueError("image must be a two-dimensional grayscale array")
         self.image_shape = tuple(image.shape)
         self.useful_blocks = {}
+        self._index_source_snapshot = image.copy()
         height, width = image.shape
         blocks_per_row = width // self.block_size
         for y in range(0, height - self.block_size + 1, self.block_size):
@@ -71,7 +76,9 @@ class WysawisMethod:
                 block_index += x // self.block_size
                 self.useful_blocks.setdefault(zero_count, block_index)
                 if len(self.useful_blocks) == self.sequence_bits + 1:
+                    self._index_source_image = image
                     return True
+        self._index_source_image = image
         return False
 
     @property
@@ -79,7 +86,18 @@ class WysawisMethod:
         return len(self.useful_blocks) == self.sequence_bits + 1
 
     def embed(self, message, image):
-        if self.image_shape != tuple(image.shape) or not self.useful_blocks:
+        image = np.asarray(image)
+        if (
+            self._index_source_image is not None
+            and (
+                self._index_source_image.shape != image.shape
+                or not np.array_equal(self._index_source_snapshot, image)
+            )
+        ) or (
+            self._index_source_image is None
+            or self.image_shape != tuple(image.shape)
+            or not self.useful_blocks
+        ):
             self.build_index(image)
         if not self.adequate:
             return None
@@ -103,12 +121,13 @@ class WysawisMethod:
         return WysawisAssignment(self.image_shape, bit_length, locations)
 
     def extract_bits(self, assignment, image):
+        image = np.asarray(image)
+        if image.ndim != 2:
+            raise ValueError("image must be a two-dimensional grayscale array")
         if tuple(image.shape) != assignment.image_shape:
-            image = np.asarray(
-                Image.fromarray(image).resize(
-                    (assignment.image_shape[1], assignment.image_shape[0]),
-                    Image.Resampling.LANCZOS,
-                )
+            raise ValueError(
+                "received image shape differs from assignment; explicit "
+                "registration or synchronization is required"
             )
         blocks_per_row = assignment.image_shape[1] // self.block_size
         groups = _sequences_by_zero_count()

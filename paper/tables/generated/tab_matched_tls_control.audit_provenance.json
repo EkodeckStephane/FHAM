@@ -1,0 +1,30 @@
+{
+  "table": "tab_matched_tls_control.tex",
+  "table_path": "FHAM_Elsevier_SPIC/01_MAIN_MANUSCRIPT/02_REVISION_SOURCE/tab_matched_tls_control.tex",
+  "table_sha256": "852b285762aeb1d926663f05eb1f79ffd90d8c5f10ac32195e16801ba3abdf47",
+  "audit_date": "2026-11-24",
+  "audit_type": "paired_output_crosswalk",
+  "audit_status": "Table combines pair-level record/byte equality with three-run held-out socket AUC; preserve these separate sources.",
+  "input_files": [
+    "results/matched_tls_control_pilot.csv",
+    "results/socket_tls_detectability_summary_rep1.csv",
+    "results/socket_tls_detectability_summary_rep2.csv",
+    "results/socket_tls_detectability_summary_rep3.csv"
+  ],
+  "input_sha256": {
+    "results/matched_tls_control_pilot.csv": "5f04951f4812f6692b2a7991f89f9c3afec744ccc442c9bc8d40f165faff50a6",
+    "results/socket_tls_detectability_summary_rep1.csv": "4cfe5a141519ca4c532a67f2b0524f48743a689adda99bbc63ca1038ea581222",
+    "results/socket_tls_detectability_summary_rep2.csv": "3d21b7cc13ade31528edff25dcb59563bc9ed27a5c99a4b7e8efba0c1f4b526d",
+    "results/socket_tls_detectability_summary_rep3.csv": "627d1b34bfc591413cca2105290dbcd79caccf4386d5f44deff64acf08967b85"
+  },
+  "supporting_files": [
+    "reports/matched_tls_control_pilot.md",
+    "scripts/matched_tls_control_pilot.py"
+  ],
+  "supporting_sha256": {
+    "reports/matched_tls_control_pilot.md": "0bd89c948add7de446dd24c4de7fce2dbfc63a120cfc8942748c349ce98c753b",
+    "scripts/matched_tls_control_pilot.py": "9cd2c3f7d1821249fdd5305077342caa178a53304c836aada17112f862872d30"
+  },
+  "protocol_files": [],
+  "rendered_by": "No new table generator; retained TeX was crosswalked to the stated aggregate outputs and report."
+}

@@ -1,0 +1,9 @@
+{
+  "script_sha256": "ccce28457bbcdd2e3b3b539ceab5133ed4eab3dfbc9bfa67b0ef6989f598690a",
+  "protocol_sha256": "441db7e06eb2240da7387786e974b4c328e56de39d3e4124a2a2d95eabcc3411",
+  "candidate_manifest_sha256": "fe8c9482aea7f786a4b1f638c0d0a4421e7441a96cac929bfa0c9dc8dbbf7a73",
+  "selected_assignments_sha256": "9513752560bf9a8abaea74c8ec7fb24dbf0502c6c50fba25fd3bb8ddfe6fde26",
+  "cover_manifest_sha256": "73d14ff3b9ce16c6668224215491b72a8995b72e4e555c9d1925078b5097ad9f",
+  "csv_sha256": "1bfd8e0e38a0e90ebb6cd5cd222d2a3fbc72ffb9b505e5cfedc6050e3b32294d",
+  "summary_sha256": "02e4a5197bb9c3ed54562cfce7c63087f4c91c0d95d95d9a223f94b954252719"
+}

@@ -1,0 +1,77 @@
+{
+  "analysis": "exploratory fixed-catalogue identity-only classifier",
+  "protocol": "protocols/phase7_catalogue_identity_classifier_2026-11-28.md",
+  "seed": 20261128,
+  "bootstrap_replicates": 10000,
+  "candidate_manifest_sha256": "fe8c9482aea7f786a4b1f638c0d0a4421e7441a96cac929bfa0c9dc8dbbf7a73",
+  "selected_assignments_sha256": "9513752560bf9a8abaea74c8ec7fb24dbf0502c6c50fba25fd3bb8ddfe6fde26",
+  "cover_manifest_sha256": "73d14ff3b9ce16c6668224215491b72a8995b72e4e555c9d1925078b5097ad9f",
+  "results": [
+    {
+      "family": "adversarial_repeated",
+      "train_unique_contents": 200,
+      "test_unique_contents": 53,
+      "train_segment_pairs": 400,
+      "test_segment_pairs": 106,
+      "test_auc": 0.5190459238163047,
+      "test_auc_cluster_bootstrap_95_low": 0.44499822000711997,
+      "test_auc_cluster_bootstrap_95_high": 0.5903346386614453,
+      "test_balanced_accuracy_threshold_logLR_0": 0.5047169811320755,
+      "classifier": "smoothed catalogue-ID log-likelihood ratio; Laplace alpha=0.5",
+      "split": "fixed SHA-256 domain split by unique message content, 80/20"
+    },
+    {
+      "family": "natural_text",
+      "train_unique_contents": 96,
+      "test_unique_contents": 24,
+      "train_segment_pairs": 192,
+      "test_segment_pairs": 48,
+      "test_auc": 0.48285590277777773,
+      "test_auc_cluster_bootstrap_95_low": 0.378466796875,
+      "test_auc_cluster_bootstrap_95_high": 0.578125,
+      "test_balanced_accuracy_threshold_logLR_0": 0.44791666666666663,
+      "classifier": "smoothed catalogue-ID log-likelihood ratio; Laplace alpha=0.5",
+      "split": "fixed SHA-256 domain split by unique message content, 80/20"
+    },
+    {
+      "family": "printable_ascii",
+      "train_unique_contents": 1612,
+      "test_unique_contents": 388,
+      "train_segment_pairs": 3224,
+      "test_segment_pairs": 776,
+      "test_auc": 0.5789079936762674,
+      "test_auc_cluster_bootstrap_95_low": 0.5513885060181741,
+      "test_auc_cluster_bootstrap_95_high": 0.6064474298211818,
+      "test_balanced_accuracy_threshold_logLR_0": 0.5592783505154639,
+      "classifier": "smoothed catalogue-ID log-likelihood ratio; Laplace alpha=0.5",
+      "split": "fixed SHA-256 domain split by unique message content, 80/20"
+    },
+    {
+      "family": "uniform_bytes",
+      "train_unique_contents": 1568,
+      "test_unique_contents": 432,
+      "train_segment_pairs": 3136,
+      "test_segment_pairs": 864,
+      "test_auc": 0.5535394697359397,
+      "test_auc_cluster_bootstrap_95_low": 0.5294879677854939,
+      "test_auc_cluster_bootstrap_95_high": 0.5775191360703875,
+      "test_balanced_accuracy_threshold_logLR_0": 0.5370370370370371,
+      "classifier": "smoothed catalogue-ID log-likelihood ratio; Laplace alpha=0.5",
+      "split": "fixed SHA-256 domain split by unique message content, 80/20"
+    },
+    {
+      "family": "ALL",
+      "train_unique_contents": 3476,
+      "test_unique_contents": 897,
+      "train_segment_pairs": 6952,
+      "test_segment_pairs": 1794,
+      "test_auc": 0.5616130008488595,
+      "test_auc_cluster_bootstrap_95_low": 0.5441589952386812,
+      "test_auc_cluster_bootstrap_95_high": 0.5789769044653986,
+      "test_balanced_accuracy_threshold_logLR_0": 0.5412486064659978,
+      "classifier": "smoothed catalogue-ID log-likelihood ratio; Laplace alpha=0.5",
+      "split": "fixed SHA-256 domain split by unique message content, 80/20"
+    }
+  ],
+  "interpretation_limit": "fixed D-b gallery and D-msg messages; identity-based detection against paired fair-choice controls, not generic pixel steganalysis"
+}

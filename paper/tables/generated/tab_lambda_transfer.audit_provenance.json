@@ -1,0 +1,28 @@
+{
+  "table": "tab_lambda_transfer.tex",
+  "table_path": "FHAM_Elsevier_SPIC/01_MAIN_MANUSCRIPT/02_REVISION_SOURCE/tab_lambda_transfer.tex",
+  "table_sha256": "f793ac730bce34c91ae97d673a1b23a21dbfc9f8d343fed754bb1d84b8d80cb2",
+  "audit_date": "2026-11-24",
+  "audit_type": "aggregate_csv_crosswalk",
+  "audit_status": "Values checked against 11-scene holdout report and aggregate output; see notes on 33 assignments and 99 transformed evaluations.",
+  "input_files": [
+    "results/revision_ablation/lambda_transfer_scene_holdout.csv",
+    "results/revision_ablation/lambda_transfer_scene_holdout_raw.csv",
+    "results/revision_ablation/lambda_transfer_scene_holdout_provenance.json"
+  ],
+  "input_sha256": {
+    "results/revision_ablation/lambda_transfer_scene_holdout.csv": "b8cfe6aca4e8148e11127121405b7c1a7f95c60d47f02e278ccf743f2ef8f6e5",
+    "results/revision_ablation/lambda_transfer_scene_holdout_raw.csv": "7a17c5b417db5964832861c5d1fbbdaefe1cbe0e5354ec1bf720aac49797b6e6",
+    "results/revision_ablation/lambda_transfer_scene_holdout_provenance.json": "16add44d3b455e1488c067d63c4723b99dc8035244bb59dec9ead9ffae03e6af"
+  },
+  "supporting_files": [
+    "reports/revision_ablation/ablation_findings.md",
+    "scripts/lambda_transfer_ablation.py"
+  ],
+  "supporting_sha256": {
+    "reports/revision_ablation/ablation_findings.md": "516cc1eaaa9f53a303481dba68d26db4141ed94fdcaa57d49c2b3098cbd75a43",
+    "scripts/lambda_transfer_ablation.py": "87b77845b4b434240bf9e69a89657cb0e687b072cc7824ef936e094eb6446835"
+  },
+  "protocol_files": [],
+  "rendered_by": "No new table generator; retained TeX was crosswalked to the stated aggregate outputs and report."
+}

@@ -1,0 +1,6 @@
+family,train_unique_contents,test_unique_contents,train_segment_pairs,test_segment_pairs,test_auc,test_auc_cluster_bootstrap_95_low,test_auc_cluster_bootstrap_95_high,test_balanced_accuracy_threshold_logLR_0,classifier,split
+adversarial_repeated,200,53,400,106,0.5190459238163047,0.44499822000711997,0.5903346386614453,0.5047169811320755,smoothed catalogue-ID log-likelihood ratio; Laplace alpha=0.5,"fixed SHA-256 domain split by unique message content, 80/20"
+natural_text,96,24,192,48,0.48285590277777773,0.378466796875,0.578125,0.44791666666666663,smoothed catalogue-ID log-likelihood ratio; Laplace alpha=0.5,"fixed SHA-256 domain split by unique message content, 80/20"
+printable_ascii,1612,388,3224,776,0.5789079936762674,0.5513885060181741,0.6064474298211818,0.5592783505154639,smoothed catalogue-ID log-likelihood ratio; Laplace alpha=0.5,"fixed SHA-256 domain split by unique message content, 80/20"
+uniform_bytes,1568,432,3136,864,0.5535394697359397,0.5294879677854939,0.5775191360703875,0.5370370370370371,smoothed catalogue-ID log-likelihood ratio; Laplace alpha=0.5,"fixed SHA-256 domain split by unique message content, 80/20"
+ALL,3476,897,6952,1794,0.5616130008488595,0.5441589952386812,0.5789769044653986,0.5412486064659978,smoothed catalogue-ID log-likelihood ratio; Laplace alpha=0.5,"fixed SHA-256 domain split by unique message content, 80/20"

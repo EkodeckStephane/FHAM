@@ -12,6 +12,36 @@ from scipy.sparse.csgraph import min_weight_full_bipartite_matching
 from scipy.optimize import linear_sum_assignment
 
 
+def _validate_byte_values(values, name):
+    for value in values:
+        if (
+            isinstance(value, (bool, np.bool_))
+            or not isinstance(value, (int, np.integer))
+            or not 0 <= int(value) <= 255
+        ):
+            raise ValueError(f"{name} must contain integers in [0, 255]")
+
+
+def _validate_bound(bound):
+    if (
+        isinstance(bound, (bool, np.bool_))
+        or not isinstance(bound, (int, np.integer))
+        or not 0 <= int(bound) <= 255
+    ):
+        raise ValueError("bound must be an integer in [0, 255]")
+
+
+def _validate_counts(counts, name):
+    for value, multiplicity in counts.items():
+        _validate_byte_values([value], f"{name} values")
+        if (
+            isinstance(multiplicity, (bool, np.bool_))
+            or not isinstance(multiplicity, (int, np.integer))
+            or multiplicity < 0
+        ):
+            raise ValueError(f"{name} multiplicities must be nonnegative integers")
+
+
 @dataclass(frozen=True)
 class AggregatedSolution:
     flows: dict[tuple[int, int], int]
@@ -22,18 +52,26 @@ class AggregatedSolution:
 def symbol_counts(message: bytes | str) -> Counter[int]:
     if isinstance(message, str):
         values = message.encode("latin-1")
-    else:
+    elif isinstance(message, bytes):
         values = message
+    else:
+        raise TypeError("message must be str or bytes")
     return Counter(values)
 
 
 def codebook_counts(values: list[int] | np.ndarray) -> Counter[int]:
+    values = list(values)
+    _validate_byte_values(values, "codebook")
     return Counter(int(value) for value in values)
 
 
 def aggregated_min_cost_assignment(
     demands: Counter[int], capacities: Counter[int], bound: int | None = None
 ) -> AggregatedSolution:
+    _validate_counts(demands, "demand")
+    _validate_counts(capacities, "capacity")
+    if bound is not None:
+        _validate_bound(bound)
     source = "s"
     sink = "t"
     graph: dict[object, list[list[object]]] = defaultdict(list)
@@ -119,6 +157,10 @@ def _min_cost_flow(graph, source, sink, target_flow):
 
 
 def dense_min_cost(targets: list[int], hashes: list[int], bound: int | None = None) -> int | None:
+    _validate_byte_values(targets, "targets")
+    _validate_byte_values(hashes, "hashes")
+    if bound is not None:
+        _validate_bound(bound)
     if len(targets) > len(hashes):
         return None
     costs = np.abs(
@@ -137,6 +179,8 @@ def dense_min_cost(targets: list[int], hashes: list[int], bound: int | None = No
 
 
 def bottleneck_radius(demands: Counter[int], capacities: Counter[int]) -> int | None:
+    _validate_counts(demands, "demand")
+    _validate_counts(capacities, "capacity")
     if sum(demands.values()) > sum(capacities.values()):
         return None
     low, high = 0, 255
@@ -152,6 +196,9 @@ def bottleneck_radius(demands: Counter[int], capacities: Counter[int]) -> int | 
 
 
 def random_feasible_assignment(targets: list[int], hashes: list[int], bound: int, seed: int) -> list[int] | None:
+    _validate_byte_values(targets, "targets")
+    _validate_byte_values(hashes, "hashes")
+    _validate_bound(bound)
     rng = random.Random(seed)
     available = list(range(len(hashes)))
     result = []
@@ -172,8 +219,14 @@ def stability_aware_cost(
     lam: float,
     residual_scale: float = 255.0,
 ) -> float:
-    if residual_scale <= 0:
-        raise ValueError("residual_scale must be positive")
+    _validate_byte_values([target], "target")
+    _validate_byte_values([cover_hash], "cover_hash")
+    if not np.isfinite(stability) or not 0.0 <= stability <= 1.0:
+        raise ValueError("stability must be finite and lie in [0, 1]")
+    if not np.isfinite(lam) or not 0.0 <= lam <= 1.0:
+        raise ValueError("lam must be finite and lie in [0, 1]")
+    if not np.isfinite(residual_scale) or residual_scale <= 0:
+        raise ValueError("residual_scale must be positive and finite")
     residual = abs(target - cover_hash) / residual_scale
     return lam * residual + (1.0 - lam) * (1.0 - stability)
 
@@ -186,6 +239,17 @@ def stability_aware_columns(
     lam: float,
     residual_scale: float = 255.0,
 ) -> list[int] | None:
+    _validate_byte_values(targets, "targets")
+    _validate_byte_values(hashes, "hashes")
+    _validate_bound(bound)
+    if len(hashes) != len(stabilities):
+        raise ValueError("hash and stability arrays must have equal length")
+    if not np.isfinite(lam) or not 0.0 <= lam <= 1.0:
+        raise ValueError("lam must be finite and lie in [0, 1]")
+    if not np.isfinite(residual_scale) or residual_scale <= 0:
+        raise ValueError("residual_scale must be positive and finite")
+    if any(not np.isfinite(value) or not 0.0 <= value <= 1.0 for value in stabilities):
+        raise ValueError("stabilities must be finite and lie in [0, 1]")
     if len(targets) > len(hashes):
         return None
     costs = np.empty((len(targets), len(hashes)), dtype=np.float64)
@@ -217,6 +281,17 @@ def sparse_stability_aware_columns(
     residual_scale: float,
 ) -> list[int] | None:
     """Exact sparse full matching for the bounded interval assignment graph."""
+    _validate_byte_values(targets, "targets")
+    _validate_byte_values(hashes, "hashes")
+    _validate_bound(bound)
+    if len(hashes) != len(stabilities):
+        raise ValueError("hash and stability arrays must have equal length")
+    if not np.isfinite(lam) or not 0.0 <= lam <= 1.0:
+        raise ValueError("lam must be finite and lie in [0, 1]")
+    if not np.isfinite(residual_scale) or residual_scale <= 0:
+        raise ValueError("residual_scale must be positive and finite")
+    if any(not np.isfinite(value) or not 0.0 <= value <= 1.0 for value in stabilities):
+        raise ValueError("stabilities must be finite and lie in [0, 1]")
     if len(targets) > len(hashes):
         return None
     by_hash: dict[int, list[int]] = defaultdict(list)

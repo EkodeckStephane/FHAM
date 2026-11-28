@@ -226,6 +226,10 @@ def parse_inner_header(data: bytes) -> InnerHeader:
         raise ValueError("unsupported V1 inner header")
     if mode not in (RECORD_R0, RECORD_R1) or segment_count != 2:
         raise ValueError("invalid V1 mode or segment count")
+    if not height or not width or not block_size:
+        raise ValueError("V1 image dimensions and block size must be positive")
+    if height // block_size == 0 or width // block_size == 0:
+        raise ValueError("V1 block size exceeds image dimensions")
     offset = INNER_PREFIX.size
     segments = []
     for _ in range(2):
@@ -335,6 +339,8 @@ def pack_slot(*, erasure: bool = False, token: int = 0, delta: int = 0) -> int:
 
 
 def unpack_slot(value: int) -> tuple[bool, int, int | None]:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError("slot must be an integer")
     if not 0 <= value < 2**16:
         raise ValueError("slot must fit uint16")
     erasure = bool(value >> 15)
@@ -347,6 +353,20 @@ def unpack_slot(value: int) -> tuple[bool, int, int | None]:
     if residue > 8:
         raise ValueError("invalid B=4 residual encoding")
     return False, token, residue - 4
+
+
+def _validate_assignment_slots(header: InnerHeader, slots: list[int]) -> None:
+    """Check the protected slot vector against its decoded inner directory."""
+    blocks = (header.height // header.block_size) * (header.width // header.block_size)
+    placed = 0
+    for slot in slots[:header.codeword_len]:
+        erasure, token, _ = unpack_slot(slot)
+        if not erasure:
+            if token >= blocks * 4:
+                raise ValueError("slot token lies outside the declared image grid")
+            placed += 1
+    if placed != header.placed_count:
+        raise ValueError("placed count differs from the non-erasure slot count")
 
 
 def pack_record(*, inner_header: bytes, slots: list[int], key: bytes,
@@ -369,6 +389,7 @@ def pack_record(*, inner_header: bytes, slots: list[int], key: bytes,
     )
     if params != expected_params:
         raise ValueError("AAD parameters differ from the encrypted inner header")
+    _validate_assignment_slots(parsed, slots)
     if mode == RECORD_R0:
         if len(slots) != parsed.codeword_len:
             raise ValueError("R0 slot count must equal codeword length")
@@ -449,6 +470,7 @@ def unpack_record(record: bytes, *, key: bytes, expected_session_id: bytes,
         if any(slot != 1 << 15 for slot in slots[parsed.codeword_len:]):
             raise ValueError("R1 fill slots are not canonical")
         slots = slots[:parsed.codeword_len]
+    _validate_assignment_slots(parsed, slots)
     return parsed, slots
 
 

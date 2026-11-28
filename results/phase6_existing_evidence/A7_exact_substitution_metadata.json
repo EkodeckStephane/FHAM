@@ -1,0 +1,12 @@
+{
+  "analysis": "retrospective exploratory paired A7; not confirmatory",
+  "candidate_manifest_sha256": "fe8c9482aea7f786a4b1f638c0d0a4421e7441a96cac929bfa0c9dc8dbbf7a73",
+  "D_b_manifest_sha256": "73d14ff3b9ce16c6668224215491b72a8995b72e4e555c9d1925078b5097ad9f",
+  "candidate_count": 10000,
+  "candidate_rows_sha256": "941a877b99da63affc9be9287bf4b87dc9fcaffe783c0b42c02da222fabd5484",
+  "unique_exact_assignment_solves": 20366,
+  "primary_metric": "both 50-byte segments satisfy the same per-block RS erasure allowance",
+  "A6": "existing D-msg B=4 feasibility; same ordered pair and compression/RS/stability/fallback profile",
+  "A7": "B=0 exact matching; all other assignment rules fixed; pair order retained",
+  "interpretation_limit": "D-b, 100-byte messages, four frozen families only; exploratory because this substitution was not preregistered before the D-msg run"
+}

@@ -1,0 +1,14 @@
+﻿{
+    "table":  "tab_ecc_repetition.tex",
+    "table_path":  "evidence/tables/tab_ecc_repetition.tex",
+    "audit_date":  "2026-11-28",
+    "difference":  "Regenerated from the unconditional Phase 6 archived reanalysis; adds assignment feasibility and descriptive 95% cover-cluster bootstrap intervals.",
+    "input_files":  [
+                        "results/phase6_existing_evidence/ecc_repetition_unconditional_by_domain.csv"
+                    ],
+    "supporting_files":  [
+                             "scripts/audit_phase6_archived_results.py",
+                             "submission/SPIC_revision_2026-11/revised/source/FHAM_SPIC_article.tex"
+                         ],
+    "generator":  "scripts/generate_tables.py"
+}

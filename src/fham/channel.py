@@ -39,10 +39,79 @@ class AuxiliaryChannel:
     SESSION_AAD = b"FHAM-AUXILIARY-SESSION-v1"
 
     @classmethod
-    def serialize(cls, assignment):
-        count = len(assignment.locations)
-        if count != len(assignment.displacements):
+    def _validated_header(cls, payload):
+        if len(payload) < cls.SERIAL_HEADER.size:
+            raise ValueError("auxiliary payload header is truncated")
+        magic, version, height, width, block_size, count = cls.SERIAL_HEADER.unpack_from(
+            payload
+        )
+        if magic != cls.SERIAL_MAGIC or version != cls.VERSION:
+            raise ValueError("unsupported auxiliary payload")
+        if not height or not width or not block_size:
+            raise ValueError("image dimensions and block size must be positive")
+        blocks_per_row = width // block_size
+        blocks_per_column = height // block_size
+        if not blocks_per_row or not blocks_per_column:
+            raise ValueError("block size exceeds image dimensions")
+        expected = cls.SERIAL_HEADER.size + count * cls.RECORD.size
+        return height, width, block_size, count, blocks_per_row, blocks_per_column, expected
+
+    @classmethod
+    def _validate_assignment(cls, assignment):
+        if len(assignment.locations) != len(assignment.displacements):
             raise ValueError("location and displacement counts differ")
+        if len(assignment.image_shape) != 2:
+            raise ValueError("image_shape must contain height and width")
+        height, width = assignment.image_shape
+        block_size = assignment.block_size
+        integer_values = (height, width, block_size)
+        if any(
+            isinstance(value, bool) or not isinstance(value, int)
+            for value in integer_values
+        ):
+            raise TypeError("image dimensions and block size must be integers")
+        if not (1 <= height <= 65535 and 1 <= width <= 65535):
+            raise ValueError("image dimensions must lie in [1, 65535]")
+        if not (1 <= block_size <= 65535):
+            raise ValueError("block_size must lie in [1, 65535]")
+        blocks_per_row = width // block_size
+        blocks_per_column = height // block_size
+        if not blocks_per_row or not blocks_per_column:
+            raise ValueError("block size exceeds image dimensions")
+        seen = set()
+        for location, displacement in zip(
+            assignment.locations, assignment.displacements
+        ):
+            if any(
+                isinstance(value, bool) or not isinstance(value, int)
+                for value in (location.x, location.y, location.arrangement, displacement)
+            ):
+                raise TypeError("locations, arrangements, and displacements must be integers")
+            if (
+                location.x < 0
+                or location.y < 0
+                or location.x % block_size
+                or location.y % block_size
+                or location.x // block_size >= blocks_per_row
+                or location.y // block_size >= blocks_per_column
+            ):
+                raise ValueError("location lies outside the serialized image grid")
+            if not 0 <= location.arrangement < 4:
+                raise ValueError("arrangement must lie in [0, 3]")
+            if not -255 <= displacement <= 255:
+                raise ValueError("displacement must lie in [-255, 255]")
+            token = (
+                (location.y // block_size) * blocks_per_row
+                + location.x // block_size
+            ) * 4 + location.arrangement
+            if token in seen:
+                raise ValueError("assignment contains duplicate locations")
+            seen.add(token)
+
+    @classmethod
+    def serialize(cls, assignment):
+        cls._validate_assignment(assignment)
+        count = len(assignment.locations)
         payload = bytearray(
             cls.SERIAL_HEADER.pack(
                 cls.SERIAL_MAGIC,
@@ -71,22 +140,27 @@ class AuxiliaryChannel:
 
     @classmethod
     def deserialize(cls, payload):
-        header_size = cls.SERIAL_HEADER.size
-        magic, version, height, width, block_size, count = cls.SERIAL_HEADER.unpack(
-            payload[:header_size]
-        )
-        if magic != cls.SERIAL_MAGIC or version != cls.VERSION:
-            raise ValueError("unsupported auxiliary payload")
-        expected = header_size + count * cls.RECORD.size
+        (
+            height, width, block_size, count, blocks_per_row,
+            blocks_per_column, expected,
+        ) = cls._validated_header(payload)
         if len(payload) != expected:
             raise ValueError("invalid auxiliary payload length")
         locations = []
         displacements = []
-        offset = header_size
-        blocks_per_row = width // block_size
+        offset = cls.SERIAL_HEADER.size
+        seen = set()
         for _ in range(count):
             token, displacement = cls.RECORD.unpack_from(payload, offset)
             block_index, arrangement = divmod(token, 4)
+            if (
+                block_index >= blocks_per_row * blocks_per_column
+                or token in seen
+                or displacement < -255
+                or displacement > 255
+            ):
+                raise ValueError("serialized assignment contains an invalid record")
+            seen.add(token)
             y, block_column = divmod(block_index, blocks_per_row)
             x = block_column * block_size
             y *= block_size
@@ -99,15 +173,10 @@ class AuxiliaryChannel:
 
     @classmethod
     def serialized_length(cls, payload):
-        header_size = cls.SERIAL_HEADER.size
-        if len(payload) < header_size:
-            raise ValueError("auxiliary payload too short")
-        magic, version, _height, _width, _block_size, count = cls.SERIAL_HEADER.unpack(
-            payload[:header_size]
-        )
-        if magic != cls.SERIAL_MAGIC or version != cls.VERSION:
-            raise ValueError("unsupported auxiliary payload")
-        return header_size + count * cls.RECORD.size
+        *_, expected = cls._validated_header(payload)
+        if expected > len(payload):
+            raise ValueError("serialized payload is truncated")
+        return expected
 
     @classmethod
     def protect(cls, assignment, key):
@@ -126,7 +195,7 @@ class AuxiliaryChannel:
 
         The direct format has one public format/version byte, a 12-byte GCM
         nonce, and the AES-GCM ciphertext and tag. It deliberately excludes
-        the 13-byte FHAM location-record header.
+        the 15-byte FHAM location-record header.
         """
         nonce = os.urandom(12) if nonce is None else nonce
         if len(nonce) != 12:
@@ -138,6 +207,8 @@ class AuxiliaryChannel:
     @classmethod
     def recover(cls, envelope, key):
         header_size = cls.ENVELOPE_HEADER.size
+        if len(envelope) < header_size + 12 + 16:
+            raise ValueError("encrypted envelope is truncated")
         magic, version, raw_size, compressed_size = cls.ENVELOPE_HEADER.unpack(
             envelope[:header_size]
         )
@@ -181,11 +252,19 @@ class AuxiliaryChannel:
     @classmethod
     def recover_shaped(cls, envelope, key):
         header_size = cls.SHAPED_ENVELOPE_HEADER.size
+        if len(envelope) < header_size + 12 + 16:
+            raise ValueError("shaped envelope is truncated")
         magic, version, record_capacity = cls.SHAPED_ENVELOPE_HEADER.unpack(
             envelope[:header_size]
         )
         if magic != cls.SHAPED_ENVELOPE_MAGIC or version != cls.VERSION:
             raise ValueError("unsupported shaped envelope")
+        expected_envelope_size = (
+            header_size + 12 + cls.SERIAL_HEADER.size
+            + record_capacity * cls.RECORD.size + 16
+        )
+        if len(envelope) != expected_envelope_size:
+            raise ValueError("shaped envelope length mismatch")
         public_header = envelope[:header_size]
         nonce = envelope[header_size:header_size + 12]
         ciphertext = envelope[header_size + 12:]

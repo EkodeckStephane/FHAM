@@ -1,0 +1,6 @@
+﻿check,result,domain
+brute_force_vs_ordered_dp,PASS,"9800 instances; target multisets size<=3, supply multisets size<=4 over 0..3; B=0..3"
+brute_force_vs_interval_Hall,PASS,same 9800 instances; all intervals checked
+interval_shortage_zero_iff_feasible,PASS,same 9800 instances; positive interval shortage occurred in 3892 infeasible instances
+interval_shortage_vs_total_unmatched,PASS,"counterexample B=0, demands (0,255), supplies (1,254): H_B=1, total unmatched=2; 194 mismatches also observed in the exhaustive tiny domain"
+brute_force_vs_aggregated_min_cost_flow,PASS,same 9800 instances; feasibility and optimal cost

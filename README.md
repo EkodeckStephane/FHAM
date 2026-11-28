@@ -36,6 +36,15 @@ to reviewers, cover letter, blue-only diff, Highlights, Supplementary Material
 S1, and S2 evidence archives. See the package README for file roles and
 reproduction instructions.
 
+### Current review status
+
+The three internal Phase 10 counter-audits are complete; the audit report and
+current 19-comment status matrix are in [`reports/`](reports/phase10_counter_audit_2026-11-28_FR.md).
+The package passed its integrity and SHA-256 verification after the final build.
+This is not a submission GO: geometric synchronization and the scope of the
+security/detectability evidence remain material limitations, and the authors
+must confirm the final AI-use declaration before resubmission.
+
 ## What FHAM is
 
 Mapping-based coverless image steganography represents a message by pointing
@@ -85,15 +94,16 @@ or to the corresponding S2 evidence archive. See
 | Protected envelope size at 200 bytes | Unbounded serialization sweep: compact 549.40 bytes (2.27x direct AES-GCM). Under the principal `B=2` assignment, a paired 80-message cohort is feasible in 80/80 cases and averages 549.88 bytes (2.27x direct). Traffic-shaped: fixed 852 bytes for all tested lengths up to 200 bytes. Direct AES-GCM is smaller in all these measurements. |
 | Does the envelope leak message length? | Compact: yes, raw size carries the full 2.32 bits at 5 tested lengths and 64-byte classes still leak 1.92 bits. Traffic-shaped fixed-capacity envelopes reduce the tested size-only leakage to 0.00 bits |
 | Robustness to transformations | Fixed-coordinate extraction from transformed pixels reaches no exact recovery across the 36-condition matrix. A separate closed-set pilot identifies 8/8 covers in a 219-image canonical gallery and recovers 40/40 messages per tested geometric transform using the retrieved canonical cover. |
-| V1 authenticated-record and endpoint evaluation | 18,000 protocol mutations, 58,880 altered record bits, and 20,000 message-integrity alterations were rejected. Four local TCP/TLS profiles and the grouped TLS reference comparison achieved held-out AUC 1.00 under the reported conditions. |
+| Security and detectability evidence | V1 rejected the tested 18,000 protocol mutations, 58,880 bit alterations, and 20,000 integrity changes. Local endpoint AUC was 1.00; the captured NonVPN TLS comparison reached mean AUC 0.976. A fixed-gallery cover-selection audit reached ID-only AUC 0.562, with a narrow exploratory scope. |
 
 ## Security scope
 
 FHAM uses an unchanged reference image and an external authenticated record.
-For a fixed image, assignment preserves pixel values. Image-only
-classification under a cover-selection policy conditioned on message
-feasibility remains unmeasured because such selection can change the
-distribution of transmitted covers.
+For a fixed image, assignment preserves pixel values. A restricted
+catalogue-identity audit of the fixed D-b/D-msg cohort found selection bias
+against fair choices from the same cover pairs (pooled ID-only AUC 0.562,
+95% cluster-bootstrap CI [0.544, 0.579]). The analysis is exploratory and
+does not use pixel features; general image-only steganalysis remains untested.
 
 The V1 authenticated-record protocol binds the ordered catalogue digest and
 protocol parameters to ephemeral X25519 key agreement authenticated with
@@ -107,10 +117,18 @@ remain deployment requirements.
 
 Network observation was evaluated on 12,800 local TCP/TLS sessions and a
 grouped comparison using 254 TLS NonVPN reference flows from 14 capture
-groups. Held-out AUC was 1.00 in the four specified local profiles and the
-reference comparison. These endpoint-observation results describe the tested
-features, splits, and reference corpus; they do not measure image-only
-steganalysis or establish transport concealment across other networks.
+groups. Held-out AUC was 1.00 in the four specified local profiles and that
+grouped comparison. Against 1,946 captured NonVPN TLS flows from 91 files, the
+strongest tested size-sequence profile reached mean AUC 0.976. A size-matched
+HTTP control reproduced the FHAM record-length sequences in 80/80 pairs. These
+results characterize their tested profiles and corpora; they do not establish
+transport concealment across other networks.
+
+The V1 sender tracks used nonces in process memory only. Nonce uniqueness
+under a session key therefore depends on the caller's session/key lifecycle.
+Rollback resistance also depends on an external trusted monotonic epoch;
+identity-key provisioning, physical key zeroization, and production deployment
+remain outside the prototype evaluation.
 
 ## Repository layout
 

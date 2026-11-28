@@ -1,0 +1,4 @@
+archive,archived_trials,exact_metric_matches,dimension_mismatches,decoded_symbols,clipped_low,clipped_high,clipping_changed_trials,net_correctness_change,metric_replay_fraction
+ecc,16169,16169,0,1815960,768,3284,31,-33,1.0
+extended,1480,1480,0,148000,24,99,0,0,1.0
+robustness,280,280,0,28000,3,21,0,0,1.0

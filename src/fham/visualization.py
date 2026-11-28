@@ -22,7 +22,7 @@ def capacity_plot(data, path):
     )
     axis.set(
         xlabel="Secret message length (characters)",
-        ylabel="Assignment success rate (%)",
+        ylabel="Assignment feasibility rate (%)",
         ylim=(-5, 105),
     )
     axis.grid(alpha=0.3, linestyle="--")

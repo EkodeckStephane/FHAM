@@ -22,6 +22,30 @@ def test_optimal_round_trip_and_unique_locations():
     assert method.extract(assignment, image) == "GLOBAL"
 
 
+def test_reused_fham_method_rebuilds_codebook_for_new_same_shape_image():
+    first = np.zeros((48, 48), dtype=np.uint8)
+    second = np.arange(48 * 48, dtype=np.uint16).reshape(48, 48).astype(np.uint8)
+    reused = OptimalAssignmentMethod(block_size=24)
+    reused.build_lookup_table(first)
+    reused.embed("A", second)
+
+    fresh = OptimalAssignmentMethod(block_size=24)
+    fresh.build_lookup_table(second)
+    assert reused.lookup_table == fresh.lookup_table
+
+
+def test_reused_fham_method_rebuilds_codebook_after_in_place_image_change():
+    image = np.zeros((48, 48), dtype=np.uint8)
+    reused = OptimalAssignmentMethod(block_size=24)
+    reused.build_lookup_table(image)
+    image[:] = np.arange(48 * 48, dtype=np.uint16).reshape(48, 48).astype(np.uint8)
+    reused.embed("A", image)
+
+    fresh = OptimalAssignmentMethod(block_size=24)
+    fresh.build_lookup_table(image)
+    assert reused.lookup_table == fresh.lookup_table
+
+
 def test_optimal_cost_is_not_worse_than_greedy():
     image = np.arange(144, dtype=np.uint8).reshape(12, 12)
     message = "Assignment"
@@ -71,6 +95,41 @@ def test_encrypted_channel_rejects_tampering():
     envelope[-1] ^= 1
     with pytest.raises(InvalidTag):
         AuxiliaryChannel.recover(bytes(envelope), key)
+
+
+def test_auxiliary_channel_rejects_truncated_envelopes_cleanly():
+    with pytest.raises(ValueError, match="truncated"):
+        AuxiliaryChannel.recover(b"short", os.urandom(32))
+    with pytest.raises(ValueError, match="truncated"):
+        AuxiliaryChannel.recover_shaped(b"short", os.urandom(32))
+
+
+def test_auxiliary_channel_rejects_malformed_serialized_records():
+    image = np.arange(144, dtype=np.uint8).reshape(12, 12)
+    assignment = OptimalAssignmentMethod(block_size=6).embed("A", image)
+    payload = bytearray(AuxiliaryChannel.serialize(assignment))
+    payload[15:17] = b"\xff\xff"  # token outside the image block grid
+    with pytest.raises(ValueError, match="invalid record"):
+        AuxiliaryChannel.deserialize(bytes(payload))
+
+    with pytest.raises(ValueError, match="truncated"):
+        AuxiliaryChannel.serialized_length(b"FHMS")
+
+
+def test_extract_requires_explicit_shape_synchronization():
+    image = np.arange(48 * 48, dtype=np.uint16).reshape(48, 48).astype(np.uint8)
+    method = OptimalAssignmentMethod(block_size=24)
+    assignment = method.embed("A", image)
+    with pytest.raises(ValueError, match="explicit registration or synchronization"):
+        method.extract(assignment, image[:24, :24])
+
+
+def test_empty_message_round_trip():
+    image = np.arange(48 * 48, dtype=np.uint16).reshape(48, 48).astype(np.uint8)
+    method = OptimalAssignmentMethod(block_size=24)
+    assignment = method.embed("", image)
+    assert assignment is not None
+    assert method.extract(assignment, image) == ""
 
 
 def test_shaped_channel_round_trip_and_constant_size():
@@ -124,6 +183,26 @@ def test_wysawis_round_trip_and_categories():
     assert WysawisMethod.cloud_records(assignment) == 5
 
 
+def test_wysawis_rebuilds_index_for_new_same_shape_image():
+    first = _wysawis_adequate_image()
+    second = np.flip(first, axis=1).copy()
+    reused = WysawisMethod()
+    reused.build_index(first)
+    reused.embed("A", second)
+
+    fresh = WysawisMethod()
+    fresh.build_index(second)
+    assert reused.useful_blocks == fresh.useful_blocks
+
+
+def test_wysawis_rejects_implicit_resize_during_extraction():
+    image = _wysawis_adequate_image()
+    method = WysawisMethod()
+    assignment = method.embed("A", image)
+    with pytest.raises(ValueError, match="explicit registration or synchronization"):
+        method.extract(assignment, image[:8, :8])
+
+
 def test_abdulsattar_capacity_and_round_trip():
     rng = np.random.default_rng(17)
     image = rng.integers(0, 256, size=(512, 512), dtype=np.uint8)
@@ -134,6 +213,28 @@ def test_abdulsattar_capacity_and_round_trip():
     assert assignment is not None
     assert len(set(assignment.locations)) == len(available)
     assert method.extract(assignment, image) == available
+
+
+def test_abdulsattar_rebuilds_codebook_for_new_same_shape_image():
+    rng = np.random.default_rng(17)
+    first = rng.integers(0, 256, size=(36, 36), dtype=np.uint8)
+    second = np.zeros((36, 36), dtype=np.uint8)
+    reused = AbdulsattarMethod(overlapping=False)
+    reused.build_lookup_table(first)
+    reused.embed("A", second)
+
+    fresh = AbdulsattarMethod(overlapping=False)
+    fresh.build_lookup_table(second)
+    assert reused.lookup_table == fresh.lookup_table
+
+
+def test_abdulsattar_rejects_implicit_resize_during_extraction():
+    image = np.arange(36 * 36, dtype=np.uint16).reshape(36, 36).astype(np.uint8)
+    method = AbdulsattarMethod(overlapping=False)
+    method.build_lookup_table(image)
+    assignment = method.embed(chr(next(iter(method.lookup_table))), image)
+    with pytest.raises(ValueError, match="explicit registration or synchronization"):
+        method.extract(assignment, image[:18, :18])
 
 
 def test_abdulsattar_published_nominal_capacities():

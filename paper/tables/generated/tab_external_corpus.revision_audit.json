@@ -1,0 +1,23 @@
+{
+  "table": "tab_external_corpus.tex",
+  "revision_table_path": "revision_evidence/tables/tab_external_corpus.tex",
+  "revision_table_sha256": "f62a72bc157f46ac9b08190e6b42d71f1090c6e0b864c64c6240389289242d69",
+  "canonical_table_path": "paper/tables/generated/tab_external_corpus.tex",
+  "canonical_table_sha256": "834b0f8d2684e6adbfd1dd38f3cf08ccd31d4ab5daac0f0c8b04111bafd5016a",
+  "standard_provenance_path": "paper/tables/generated/tab_external_corpus.provenance.json",
+  "standard_provenance_sha256": "d1dddf9f7b3c634a196be3ee279c3427e094b6f03fb7c083319259288adfe95a",
+  "audit_date": "2026-11-24",
+  "difference": "Header wording only; numeric rows are unchanged.",
+  "input_files": [
+    "results\\processed\\benchmark_smoke\\benchmark_assignment.csv",
+    "paper/tables/generated/tab_external_corpus.tex",
+    "paper/tables/generated/tab_external_corpus.provenance.json"
+  ],
+  "input_sha256": {
+    "results\\processed\\benchmark_smoke\\benchmark_assignment.csv": "0987b8fedf052968f7f1ff4f880521b1004193d6d013145319b90d135ab70b86",
+    "paper/tables/generated/tab_external_corpus.tex": "834b0f8d2684e6adbfd1dd38f3cf08ccd31d4ab5daac0f0c8b04111bafd5016a",
+    "paper/tables/generated/tab_external_corpus.provenance.json": "d1dddf9f7b3c634a196be3ee279c3427e094b6f03fb7c083319259288adfe95a"
+  },
+  "generator": "scripts/generate_tables.py",
+  "generator_sha256": "246f47cec624ae9ddf5c9f3a8e0dd13767bef8236400f25ca35b4fe529957221"
+}

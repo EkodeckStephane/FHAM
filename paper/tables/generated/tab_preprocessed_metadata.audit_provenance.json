@@ -1,0 +1,40 @@
+{
+  "table": "tab_preprocessed_metadata.tex",
+  "table_path": "FHAM_Elsevier_SPIC/01_MAIN_MANUSCRIPT/02_REVISION_SOURCE/tab_preprocessed_metadata.tex",
+  "table_sha256": "85aad59fbdf2255caea8a03d544142d51de374495d5b83691ef223b0956085b9",
+  "audit_date": "2026-11-24",
+  "audit_type": "derived_summary_table",
+  "audit_status": "Summary table plus direct-AES corrected source provenance; distinct cohort from uncompressed direct-protection comparison.",
+  "input_files": [
+    "results/revision_step0/tab_preprocessed_metadata_direct29.tex",
+    "results\\auxiliary_channel_b2_200_raw.csv",
+    "results\\auxiliary_channel_raw.csv",
+    "results\\revision_ablation\\controlled_parameters_dspectral_b12_n200_t3_iall_channel_channel_raw.csv",
+    "results\\revision_ablation\\controlled_parameters_dspectral_b18-24_n200_t3_iall_channel_channel_raw.csv",
+    "results\\revision_ablation\\controlled_parameters_dspectral_b24_n200_channel_raw.csv",
+    "results\\revision_ablation\\controlled_parameters_dspectral_b24_n200_t1_i1_channel_channel_raw.csv",
+    "results\\revision_ablation\\controlled_parameters_dspectral_b24_n200_t3_i1_channel_channel_raw.csv",
+    "results/revision_step0/direct_baseline_provenance.json"
+  ],
+  "input_sha256": {
+    "results/revision_step0/tab_preprocessed_metadata_direct29.tex": "85aad59fbdf2255caea8a03d544142d51de374495d5b83691ef223b0956085b9",
+    "results\\auxiliary_channel_b2_200_raw.csv": "778a3571db8dd3ed61474518e5eab00639d00c42a90f9e694cb15464ed8d1206",
+    "results\\auxiliary_channel_raw.csv": "e250eaef37dc396e6f70e61fd8be5fccd3aced5df6700d1f4d88276a8c8c06e2",
+    "results\\revision_ablation\\controlled_parameters_dspectral_b12_n200_t3_iall_channel_channel_raw.csv": "fb5d1c4d76e4ac22ea3b3550ab0fe93794ac77b363fb61e4ad5d7383808301c3",
+    "results\\revision_ablation\\controlled_parameters_dspectral_b18-24_n200_t3_iall_channel_channel_raw.csv": "81e344becb09624ecf122de4b9bf48387f147b0ca284d70fddc05e019334f34a",
+    "results\\revision_ablation\\controlled_parameters_dspectral_b24_n200_channel_raw.csv": "efd6158076dea0bec6c39a4c2a14ce073290ef3b9ef60377862a005de23c52d9",
+    "results\\revision_ablation\\controlled_parameters_dspectral_b24_n200_t1_i1_channel_channel_raw.csv": "6cd2f4dac2ed133d251170429915a4a38a4cab9b85f739e405f00036169a5e43",
+    "results\\revision_ablation\\controlled_parameters_dspectral_b24_n200_t3_i1_channel_channel_raw.csv": "d5422c5b9b53ae4be1bb6799a96541eaf154749e82d95b85bcea41c99c2a613f",
+    "results/revision_step0/direct_baseline_provenance.json": "ac56b582996a2ac3aa5d5295846a5a638f1336861f3bb649594a746fcc58303e"
+  },
+  "supporting_files": [
+    "reports/revision_ablation/ablation_findings.md",
+    "scripts/measure_bounded_channel.py"
+  ],
+  "supporting_sha256": {
+    "reports/revision_ablation/ablation_findings.md": "516cc1eaaa9f53a303481dba68d26db4141ed94fdcaa57d49c2b3098cbd75a43",
+    "scripts/measure_bounded_channel.py": "c6656184563615c199033c40c4adbfdbb1d75204b981926d0e1699b9f800f79e"
+  },
+  "protocol_files": [],
+  "rendered_by": "No new table generator; retained TeX was crosswalked to the stated aggregate outputs and report."
+}

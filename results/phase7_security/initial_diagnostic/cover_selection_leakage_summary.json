@@ -1,0 +1,123 @@
+{
+  "analysis": "post hoc exploratory paired cover-selection leakage audit",
+  "protocol": "protocols/phase7_cover_selection_leakage_2026-11-28.md",
+  "seed": 20261128,
+  "randomization_replicates": 10000,
+  "bootstrap_replicates": 10000,
+  "primary_estimand": "TV between selected covers and equal-weight endpoints of the same frozen pairs, equally weighted by unique content",
+  "interpretation_limit": "not an image steganalysis classifier; fixed D-b catalogue and D-msg cohort only",
+  "input_manifest": {
+    "candidate_rows": 8000,
+    "unique_content_rows": 4373,
+    "family_counts": {
+      "adversarial_repeated": {
+        "candidate_rows": 2000,
+        "unique_contents": 253
+      },
+      "natural_text": {
+        "candidate_rows": 2000,
+        "unique_contents": 120
+      },
+      "printable_ascii": {
+        "candidate_rows": 2000,
+        "unique_contents": 2000
+      },
+      "uniform_bytes": {
+        "candidate_rows": 2000,
+        "unique_contents": 2000
+      }
+    },
+    "candidate_manifest_sha256": "fe8c9482aea7f786a4b1f638c0d0a4421e7441a96cac929bfa0c9dc8dbbf7a73",
+    "feasibility_sha256": "7fea358d79f02f58daa71ffee844d827baaa06d638ecf6791f19707e9032143c",
+    "selected_assignments_sha256": "9513752560bf9a8abaea74c8ec7fb24dbf0502c6c50fba25fd3bb8ddfe6fde26",
+    "cover_manifest_sha256": "73d14ff3b9ce16c6668224215491b72a8995b72e4e555c9d1925078b5097ad9f",
+    "catalogue_size": 100
+  },
+  "results": [
+    {
+      "family": "adversarial_repeated",
+      "candidate_rows": 2000,
+      "unique_contents": 253,
+      "segment_choices": 506,
+      "cover0_choice_rate": 0.9604743083003953,
+      "tv_from_pairwise_uniform_reference": 0.17984189723320157,
+      "tv_bootstrap_95_low": 0.21541501976284583,
+      "tv_bootstrap_95_high": 0.2766798418972332,
+      "pairwise_randomization_p": 9.999000099990002e-05,
+      "candidate_weighted_tv": 0.18175,
+      "candidate_weighted_cover0_choice_rate": 0.961,
+      "bootstrap_unit": "unique message SHA-256; fixed D-b catalogue",
+      "randomization": "independent fair swap within each frozen pair and segment",
+      "holm_adjusted_p": 0.0004999500049995,
+      "reject_at_0_05_after_holm": true
+    },
+    {
+      "family": "natural_text",
+      "candidate_rows": 2000,
+      "unique_contents": 120,
+      "segment_choices": 240,
+      "cover0_choice_rate": 0.8708333333333333,
+      "tv_from_pairwise_uniform_reference": 0.26249999999999996,
+      "tv_bootstrap_95_low": 0.2791666666666667,
+      "tv_bootstrap_95_high": 0.36249999999999993,
+      "pairwise_randomization_p": 9.999000099990002e-05,
+      "candidate_weighted_tv": 0.25875000000000004,
+      "candidate_weighted_cover0_choice_rate": 0.87825,
+      "bootstrap_unit": "unique message SHA-256; fixed D-b catalogue",
+      "randomization": "independent fair swap within each frozen pair and segment",
+      "holm_adjusted_p": 0.0004999500049995,
+      "reject_at_0_05_after_holm": true
+    },
+    {
+      "family": "printable_ascii",
+      "candidate_rows": 2000,
+      "unique_contents": 2000,
+      "segment_choices": 4000,
+      "cover0_choice_rate": 0.86425,
+      "tv_from_pairwise_uniform_reference": 0.138,
+      "tv_bootstrap_95_low": 0.14124374999999997,
+      "tv_bootstrap_95_high": 0.16424999999999998,
+      "pairwise_randomization_p": 9.999000099990002e-05,
+      "candidate_weighted_tv": 0.138,
+      "candidate_weighted_cover0_choice_rate": 0.86425,
+      "bootstrap_unit": "unique message SHA-256; fixed D-b catalogue",
+      "randomization": "independent fair swap within each frozen pair and segment",
+      "holm_adjusted_p": 0.0004999500049995,
+      "reject_at_0_05_after_holm": true
+    },
+    {
+      "family": "uniform_bytes",
+      "candidate_rows": 2000,
+      "unique_contents": 2000,
+      "segment_choices": 4000,
+      "cover0_choice_rate": 0.927,
+      "tv_from_pairwise_uniform_reference": 0.10325000000000001,
+      "tv_bootstrap_95_low": 0.10875000000000001,
+      "tv_bootstrap_95_high": 0.13224999999999998,
+      "pairwise_randomization_p": 9.999000099990002e-05,
+      "candidate_weighted_tv": 0.10325000000000001,
+      "candidate_weighted_cover0_choice_rate": 0.927,
+      "bootstrap_unit": "unique message SHA-256; fixed D-b catalogue",
+      "randomization": "independent fair swap within each frozen pair and segment",
+      "holm_adjusted_p": 0.0004999500049995,
+      "reject_at_0_05_after_holm": true
+    },
+    {
+      "family": "ALL",
+      "candidate_rows": 8000,
+      "unique_contents": 4373,
+      "segment_choices": 8746,
+      "cover0_choice_rate": 0.898696546992911,
+      "tv_from_pairwise_uniform_reference": 0.101074777040933,
+      "tv_bootstrap_95_low": 0.1026755088040247,
+      "tv_bootstrap_95_high": 0.11845415046878575,
+      "pairwise_randomization_p": 9.999000099990002e-05,
+      "candidate_weighted_tv": 0.11868750000000002,
+      "candidate_weighted_cover0_choice_rate": 0.907625,
+      "bootstrap_unit": "unique message SHA-256; fixed D-b catalogue",
+      "randomization": "independent fair swap within each frozen pair and segment",
+      "holm_adjusted_p": 0.0004999500049995,
+      "reject_at_0_05_after_holm": true
+    }
+  ]
+}

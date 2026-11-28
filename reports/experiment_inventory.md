@@ -1,7 +1,7 @@
 # Experiment Inventory
 
-Total raw-result files: 20
-Total logged trials across all raw files: 17746
+Total raw-result files: 24
+Total logged trials across all raw files: 36435
 Declared parameter values never exercised in any raw file: 0
 
 ## Raw Result Files
@@ -10,6 +10,7 @@ Declared parameter values never exercised in any raw file: 0
 |---|---|---|---|---|
 | results/assignment_ablation_raw.csv | 320 | 8 | 4 | - |
 | results/assignment_method_comparison_raw.csv | 1440 | 8 | 3 | 6 |
+| results/auxiliary_channel_b2_200_raw.csv | 80 | 8 | 1 | - |
 | results/auxiliary_channel_raw.csv | 400 | 8 | 5 | - |
 | results/bounded_assignment_raw.csv | 1200 | 8 | 3 | - |
 | results/capacity_raw.csv | 800 | 8 | 10 | - |
@@ -17,17 +18,20 @@ Declared parameter values never exercised in any raw file: 0
 | results/comparative_robustness_raw.csv | 165 | 3 | - | 3 |
 | results/descriptor_comparison_raw.csv | 720 | 8 | 3 | 3 |
 | results/descriptor_selection_validation_raw.csv | 1500 | 100 | 1 | 3 |
+| results/ecc_repetition_raw.csv | 16169 | 8 | - | - |
 | results/extended_robustness_raw.csv | 1480 | 8 | - | - |
 | results/formulation_comparison_raw.csv | 160 | 8 | 4 | - |
-| results/leakage_raw.csv | 400 | 8 | 5 | - |
+| results/geometry_registration_pilot_raw.csv | 80 | 8 | - | - |
+| results/leakage_raw.csv | 800 | 8 | 5 | - |
 | results/mapping_comparison_controlled_raw.csv | 120 | 8 | 3 | - |
 | results/mapping_comparison_stress_raw.csv | 657 | 219 | 3 | - |
 | results/message_family_coverage_raw.csv | 1280 | 8 | 8 | - |
 | results/robustness_raw.csv | 280 | 8 | - | - |
+| results/secure_channel_pilot_raw.csv | 40 | 8 | - | - |
 | results/stability_lambda_sweep_raw.csv | 200 | 8 | - | - |
 | results/stress_bounded_assignment_raw.csv | 2190 | 219 | 1 | - |
 | results/stress_capacity_raw.csv | 1314 | 219 | 2 | - |
-| results/traffic_detectability_raw.csv | 1920 | 8 | 3 | - |
+| results/traffic_detectability_raw.csv | 3840 | 8 | 3 | - |
 
 ## Declared-Parameter Coverage (config/experiments.yaml)
 

@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 
 import numpy as np
-from PIL import Image
 from scipy.optimize import linear_sum_assignment
 
 from .assignment import (
@@ -12,6 +11,14 @@ from .assignment import (
 from .config import BLOCK_SIZE
 from .descriptors import descriptor_hashes
 from .stability import _block_payloads
+
+
+def _validate_displacement_bound(value):
+    if isinstance(value, bool) or not isinstance(value, (int, np.integer)):
+        raise TypeError("max_displacement must be an integer")
+    if not 0 <= int(value) <= 255:
+        raise ValueError("max_displacement must lie in [0, 255]")
+    return int(value)
 
 
 @dataclass(frozen=True)
@@ -31,12 +38,30 @@ class Assignment:
 
 class BaseMethod:
     def __init__(self, block_size=BLOCK_SIZE, descriptor="spectral"):
+        if isinstance(block_size, bool) or not isinstance(block_size, (int, np.integer)):
+            raise TypeError("block_size must be an integer")
+        if block_size < 3 or block_size % 3:
+            raise ValueError("block_size must be a positive multiple of 3")
+        if descriptor == "wavelet_gradient" and block_size % 6:
+            raise ValueError("wavelet_gradient requires block_size divisible by 6")
         self.block_size = block_size
         self.descriptor = descriptor
         self.lookup_table = {}
         self.image_shape = None
+        self._lookup_source_image = None
+        self._lookup_source_snapshot = None
+
+    @staticmethod
+    def _validate_message(message):
+        if not isinstance(message, str):
+            raise TypeError("message must be a string of 8-bit characters")
+        if any(ord(character) > 255 for character in message):
+            raise ValueError("message characters must lie in the byte range 0..255")
 
     def build_lookup_table(self, image):
+        image = np.asarray(image)
+        if image.ndim != 2:
+            raise ValueError("image must be a two-dimensional grayscale array")
         self.image_shape = tuple(image.shape)
         self.lookup_table = {}
         height, width = image.shape
@@ -49,6 +74,23 @@ class BaseMethod:
                     self.lookup_table.setdefault(hash_value, []).append(
                         Location(x, y, arrangement)
                     )
+        self._lookup_source_image = image
+        self._lookup_source_snapshot = image.copy()
+        return self.capacity
+
+    def _ensure_lookup_table(self, image):
+        image_array = np.asarray(image)
+        if (
+            not self.lookup_table
+            or (
+                self._lookup_source_image is not None
+                and (
+                    self._lookup_source_image.shape != image_array.shape
+                    or not np.array_equal(self._lookup_source_snapshot, image_array)
+                )
+            )
+        ):
+            return self.build_lookup_table(image_array)
         return self.capacity
 
     @property
@@ -56,13 +98,18 @@ class BaseMethod:
         return sum(len(locations) for locations in self.lookup_table.values())
 
     def extract(self, assignment, image):
+        image = np.asarray(image)
+        if image.ndim != 2:
+            raise ValueError("image must be a two-dimensional grayscale array")
         if tuple(image.shape) != assignment.image_shape:
-            image = np.asarray(
-                Image.fromarray(image).resize(
-                    (assignment.image_shape[1], assignment.image_shape[0]),
-                    Image.Resampling.LANCZOS,
-                )
+            raise ValueError(
+                "received image shape differs from assignment; explicit "
+                "registration or synchronization is required"
             )
+        if not assignment.locations and not assignment.displacements:
+            return ""
+        if len(assignment.locations) != len(assignment.displacements):
+            raise ValueError("location and displacement counts differ")
         coordinates = {(location.x, location.y) for location in assignment.locations}
         payloads = _block_payloads(
             image, coordinates, assignment.block_size, self.descriptor
@@ -72,14 +119,15 @@ class BaseMethod:
             assignment.locations, assignment.displacements
         ):
             value = payloads[(location.x, location.y)][0][location.arrangement]
-            characters.append(chr(max(0, min(255, int(value) + displacement))))
+            reconstructed = int(value) + displacement
+            characters.append(chr(max(0, min(255, reconstructed))))
         return "".join(characters)
 
 
 class ExactMatchMethod(BaseMethod):
     def embed(self, message, image):
-        if not self.lookup_table:
-            self.build_lookup_table(image)
+        self._validate_message(message)
+        self._ensure_lookup_table(image)
         remaining = {
             value: list(locations) for value, locations in self.lookup_table.items()
         }
@@ -94,8 +142,8 @@ class ExactMatchMethod(BaseMethod):
 
 class GreedyAssignmentMethod(BaseMethod):
     def embed(self, message, image):
-        if not self.lookup_table:
-            self.build_lookup_table(image)
+        self._validate_message(message)
+        self._ensure_lookup_table(image)
         if len(message) > self.capacity:
             return None
         remaining = {
@@ -118,8 +166,8 @@ class GreedyAssignmentMethod(BaseMethod):
 
 class OptimalAssignmentMethod(BaseMethod):
     def embed(self, message, image):
-        if not self.lookup_table:
-            self.build_lookup_table(image)
+        self._validate_message(message)
+        self._ensure_lookup_table(image)
         if len(message) > self.capacity:
             return None
         records = [
@@ -150,11 +198,11 @@ class BottleneckAssignmentMethod(BaseMethod):
 
     def __init__(self, max_displacement, block_size=BLOCK_SIZE, descriptor="spectral"):
         super().__init__(block_size, descriptor)
-        self.max_displacement = max_displacement
+        self.max_displacement = _validate_displacement_bound(max_displacement)
 
     def embed(self, message, image):
-        if not self.lookup_table:
-            self.build_lookup_table(image)
+        self._validate_message(message)
+        self._ensure_lookup_table(image)
         if len(message) > self.capacity:
             return None
         records = [
@@ -205,12 +253,12 @@ class RandomFeasibleAssignmentMethod(BaseMethod):
 
     def __init__(self, max_displacement, seed=0, block_size=BLOCK_SIZE, descriptor="spectral"):
         super().__init__(block_size, descriptor)
-        self.max_displacement = max_displacement
+        self.max_displacement = _validate_displacement_bound(max_displacement)
         self.seed = seed
 
     def embed(self, message, image):
-        if not self.lookup_table:
-            self.build_lookup_table(image)
+        self._validate_message(message)
+        self._ensure_lookup_table(image)
         if len(message) > self.capacity:
             return None
         records = [
@@ -240,8 +288,8 @@ class StabilityAwareAssignmentMethod(BaseMethod):
 
     ``stabilities`` maps a ``Location`` to an empirically estimated
     probability that its descriptor hash is unchanged under a development
-    subset of the transformation channel; unseen locations default to 1.0
-    (assumed stable)."""
+    subset of the transformation channel. Unmeasured locations default to
+    0.0, a conservative score that cannot silently reward missing estimates."""
 
     def __init__(
         self,
@@ -253,15 +301,19 @@ class StabilityAwareAssignmentMethod(BaseMethod):
         sparse_solver=False,
     ):
         super().__init__(block_size, descriptor)
-        self.max_displacement = max_displacement
+        self.max_displacement = _validate_displacement_bound(max_displacement)
+        if not np.isfinite(lam) or not 0.0 <= lam <= 1.0:
+            raise ValueError("lam must lie in [0, 1]")
+        if not np.isfinite(residual_scale) or residual_scale <= 0:
+            raise ValueError("residual_scale must be positive and finite")
         self.lam = lam
         self.residual_scale = residual_scale
         self.sparse_solver = sparse_solver
         self.stabilities: dict[Location, float] = {}
 
     def embed(self, message, image):
-        if not self.lookup_table:
-            self.build_lookup_table(image)
+        self._validate_message(message)
+        self._ensure_lookup_table(image)
         if len(message) > self.capacity:
             return None
         records = [
@@ -272,8 +324,13 @@ class StabilityAwareAssignmentMethod(BaseMethod):
         targets = [ord(character) for character in message]
         hashes = [value for value, _ in records]
         stabilities = [
-            self.stabilities.get(location, 1.0) for _, location in records
+            self.stabilities.get(location, 0.0) for _, location in records
         ]
+        if any(
+            not np.isfinite(value) or not 0.0 <= value <= 1.0
+            for value in stabilities
+        ):
+            raise ValueError("location stabilities must be finite and lie in [0, 1]")
         solver = (sparse_stability_aware_columns if self.sparse_solver
                   else stability_aware_columns)
         columns = solver(
@@ -298,11 +355,11 @@ class StabilityAwareAssignmentMethod(BaseMethod):
 class BoundedAssignmentMethod(OptimalAssignmentMethod):
     def __init__(self, max_displacement, block_size=BLOCK_SIZE, descriptor="spectral"):
         super().__init__(block_size, descriptor)
-        self.max_displacement = max_displacement
+        self.max_displacement = _validate_displacement_bound(max_displacement)
 
     def embed(self, message, image):
-        if not self.lookup_table:
-            self.build_lookup_table(image)
+        self._validate_message(message)
+        self._ensure_lookup_table(image)
         if len(message) > self.capacity:
             return None
         records = [

@@ -1,7 +1,9 @@
 from collections import Counter
 
 import numpy as np
+import pytest
 
+from fham.channel import AuxiliaryChannel
 from fham.assignment import (
     aggregated_min_cost_assignment,
     bottleneck_radius,
@@ -22,10 +24,12 @@ from fham.methods import (
 
 
 def test_all_descriptor_families_produce_four_8bit_hashes():
-    image = np.arange(24 * 24, dtype=np.uint16).reshape(24, 24).astype(np.uint8)
     for descriptor in DESCRIPTORS:
+        size = 18 if descriptor == "abdulsattar_arr4" else 24
+        image = np.arange(size * size, dtype=np.uint16).reshape(size, size).astype(np.uint8)
         values = descriptor_hashes(image, descriptor)
-        assert len(values) == 4
+        expected_count = 1 if descriptor == "abdulsattar_arr4" else 4
+        assert len(values) == expected_count
         assert all(0 <= value <= 255 for value in values)
 
 
@@ -53,6 +57,26 @@ def test_bottleneck_radius_is_exact():
     assert bottleneck_radius(demands, capacities) == 5
     assert not aggregated_min_cost_assignment(demands, capacities, bound=4).feasible
     assert aggregated_min_cost_assignment(demands, capacities, bound=5).feasible
+
+
+def test_bottleneck_validates_inputs_even_on_early_infeasibility():
+    with pytest.raises(ValueError, match="nonnegative integers"):
+        bottleneck_radius(Counter({10: -1}), Counter())
+
+
+def test_random_assignment_is_a_sequential_heuristic_not_an_exact_solver():
+    # Target 0 can use only hash 0, while target 1 can use either hash.
+    # A sequential choice that assigns hash 0 to target 1 blocks target 0.
+    targets, hashes, bound = [1, 0], [0, 2], 1
+    assert aggregated_min_cost_assignment(
+        Counter(targets), Counter(hashes), bound
+    ).feasible
+    # Find and pin a seed whose first greedy choice blocks the remaining target.
+    failed_seed = next(
+        seed for seed in range(100)
+        if random_feasible_assignment(targets, hashes, bound, seed) is None
+    )
+    assert random_feasible_assignment(targets, hashes, bound, failed_seed) is None
 
 
 def test_random_and_stability_aware_assignments_respect_bounds():
@@ -111,3 +135,54 @@ def test_stability_aware_method_uses_stabilities_and_round_trips():
     assignment = method.embed("ab", image)
     assert assignment is not None
     assert method.extract(assignment, image) == "ab"
+
+
+def test_byte_domain_and_assignment_parameter_contracts():
+    image = np.arange(24 * 24 * 4, dtype=np.uint16).reshape(48, 48).astype(np.uint8)
+    with pytest.raises(ValueError, match="byte range"):
+        OptimalAssignmentMethod(block_size=24).embed("A\u0100", image)
+    with pytest.raises(TypeError, match="integer"):
+        BoundedAssignmentMethod(1.5, block_size=24)
+    with pytest.raises(ValueError, match=r"\[0, 255\]"):
+        BoundedAssignmentMethod(256, block_size=24)
+    with pytest.raises(ValueError, match=r"\[0, 1\]"):
+        StabilityAwareAssignmentMethod(2, lam=1.01, block_size=24)
+    with pytest.raises(ValueError, match="positive and finite"):
+        StabilityAwareAssignmentMethod(
+            2, lam=0.5, residual_scale=float("inf"), block_size=24
+        )
+
+
+def test_serialized_location_header_is_fifteen_bytes():
+    assert AuxiliaryChannel.SERIAL_HEADER.size == 15
+
+
+def test_stability_scores_must_be_finite_probabilities():
+    image = np.arange(24 * 24 * 4, dtype=np.uint16).reshape(48, 48).astype(np.uint8)
+    method = StabilityAwareAssignmentMethod(255, lam=0.5, block_size=24)
+    method.build_lookup_table(image)
+    location = next(iter(method.lookup_table.values()))[0]
+    method.stabilities = {location: float("nan")}
+    with pytest.raises(ValueError, match="finite and lie in"):
+        method.embed("a", image)
+
+
+def test_unmeasured_stability_is_conservative_zero():
+    image = np.arange(24 * 24 * 4, dtype=np.uint16).reshape(48, 48).astype(np.uint8)
+    lookup = OptimalAssignmentMethod(block_size=24)
+    lookup.build_lookup_table(image)
+
+    missing = StabilityAwareAssignmentMethod(255, lam=0.5, block_size=24)
+    missing.lookup_table = lookup.lookup_table
+    missing.image_shape = lookup.image_shape
+    missing_result = missing.embed("ab", image)
+
+    explicit_zero = StabilityAwareAssignmentMethod(255, lam=0.5, block_size=24)
+    explicit_zero.lookup_table = lookup.lookup_table
+    explicit_zero.image_shape = lookup.image_shape
+    explicit_zero.stabilities = {
+        location: 0.0
+        for locations in lookup.lookup_table.values()
+        for location in locations
+    }
+    assert missing_result == explicit_zero.embed("ab", image)

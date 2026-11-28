@@ -1,0 +1,31 @@
+{
+  "candidate_rows": 8000,
+  "unique_content_rows": 4373,
+  "family_counts": {
+    "adversarial_repeated": {
+      "candidate_rows": 2000,
+      "unique_contents": 253
+    },
+    "natural_text": {
+      "candidate_rows": 2000,
+      "unique_contents": 120
+    },
+    "printable_ascii": {
+      "candidate_rows": 2000,
+      "unique_contents": 2000
+    },
+    "uniform_bytes": {
+      "candidate_rows": 2000,
+      "unique_contents": 2000
+    }
+  },
+  "candidate_manifest_sha256": "fe8c9482aea7f786a4b1f638c0d0a4421e7441a96cac929bfa0c9dc8dbbf7a73",
+  "feasibility_sha256": "7fea358d79f02f58daa71ffee844d827baaa06d638ecf6791f19707e9032143c",
+  "selected_assignments_sha256": "9513752560bf9a8abaea74c8ec7fb24dbf0502c6c50fba25fd3bb8ddfe6fde26",
+  "cover_manifest_sha256": "73d14ff3b9ce16c6668224215491b72a8995b72e4e555c9d1925078b5097ad9f",
+  "catalogue_size": 100,
+  "protocol_sha256": "7ebe8e9f4588454fb03ee0f67b09d85e855c4cd0bebdc457f07142abfa48c0ba",
+  "script_sha256": "1e9d43acabbe466ed1b838960ceb3e3cb1a03ebf39c5f83be2a64f67004b2c94",
+  "output_csv_sha256": "63d415f688dca2763f0dee91de1f3a9b3d0e8e334ad7a83cba2e26e6c18e0ed6",
+  "output_json_sha256": "e5dabd1aeb6947060b9c4e082723b8106c28498b1f579fe0f45f3df6d1fb7c2d"
+}

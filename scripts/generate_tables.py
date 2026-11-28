@@ -522,23 +522,31 @@ def table_stratified_robustness(commit: str) -> None:
 
 
 def table_ecc_repetition(commit: str) -> None:
-    path = RESULTS / "ecc_repetition.csv"
+    path = RESULTS / "phase6_existing_evidence" / "ecc_repetition_unconditional_by_domain.csv"
     df = pd.read_csv(path).set_index(["repeat", "domain"])
+    def cell(row, estimate: str, low: str, high: str) -> str:
+        return f"{100 * row[estimate]:.1f}\\% [{100 * row[low]:.1f},{100 * row[high]:.1f}]"
     rows = [
         "\\toprule",
-        "\\textbf{Repeat} & \\textbf{Value exact (\\%)} & \\textbf{Value char.\\ acc.\\ (\\%)} & "
-        "\\textbf{Geom.\\ exact (\\%)} & \\textbf{Geom.\\ char.\\ acc.\\ (\\%)} \\\\",
+        "\\textbf{Repeat} & \\textbf{Feasibility} & \\textbf{Value exact} & \\textbf{Value char. acc.} & "
+        "\\textbf{Geom. exact} & \\textbf{Geom. char. acc.} \\\\",
         "\\midrule",
     ]
     for repeat in sorted(df.index.get_level_values("repeat").unique()):
         value_row = df.loc[(repeat, "value")]
         geom_row = df.loc[(repeat, "geometric")]
+        feasibility = (f"{100 * value_row['assignable_messages'] / value_row['planned_messages']:.1f}\\% "
+                       f"[{100 * value_row['cover_cluster_bootstrap_feasibility_95_low']:.1f},"
+                       f"{100 * value_row['cover_cluster_bootstrap_feasibility_95_high']:.1f}]")
         rows.append(
-            f"{int(repeat)} & {pct(value_row['exact_recovery'])} & {pct(value_row['character_accuracy'])} & "
-            f"{pct(geom_row['exact_recovery'])} & {pct(geom_row['character_accuracy'])} \\\\"
+            f"{int(repeat)} & {feasibility} & "
+            f"{cell(value_row, 'unconditional_exact_recovery', 'cover_cluster_bootstrap_exact_95_low', 'cover_cluster_bootstrap_exact_95_high')} & "
+            f"{cell(value_row, 'unconditional_character_accuracy', 'cover_cluster_bootstrap_character_95_low', 'cover_cluster_bootstrap_character_95_high')} & "
+            f"{cell(geom_row, 'unconditional_exact_recovery', 'cover_cluster_bootstrap_exact_95_low', 'cover_cluster_bootstrap_exact_95_high')} & "
+            f"{cell(geom_row, 'unconditional_character_accuracy', 'cover_cluster_bootstrap_character_95_low', 'cover_cluster_bootstrap_character_95_high')} \\\\"
         )
     rows.append("\\bottomrule")
-    write_table("tab_ecc_repetition", "rrrrr", rows, [path], commit)
+    write_table("tab_ecc_repetition", "rrrrrr", rows, [path], commit)
 
 
 def table_channel_bounded(commit: str) -> None:

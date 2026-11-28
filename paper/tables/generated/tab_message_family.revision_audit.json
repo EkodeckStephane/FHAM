@@ -1,0 +1,23 @@
+{
+  "table": "tab_message_family.tex",
+  "revision_table_path": "revision_evidence/tables/tab_message_family.tex",
+  "revision_table_sha256": "cfe51a8981717c5bef068e3aa62f62d421110a128c9e430f5ea7498eebd3b839",
+  "canonical_table_path": "paper/tables/generated/tab_message_family.tex",
+  "canonical_table_sha256": "7d65d03560f6c5519ad255ac85449980cafab38e2b594d40ca380ed502d536ad",
+  "standard_provenance_path": "paper/tables/generated/tab_message_family.provenance.json",
+  "standard_provenance_sha256": "95855397ed0187cd2e8e03e465c3889b914056f75aaed4110fbe4694cd2686f1",
+  "audit_date": "2026-11-24",
+  "difference": "Header wording only; numeric rows are unchanged.",
+  "input_files": [
+    "results\\message_family_coverage.csv",
+    "paper/tables/generated/tab_message_family.tex",
+    "paper/tables/generated/tab_message_family.provenance.json"
+  ],
+  "input_sha256": {
+    "results\\message_family_coverage.csv": "a65f74c7eaad779d70df607202c7cae1e72abfb2b9259f84527bc80479a60104",
+    "paper/tables/generated/tab_message_family.tex": "7d65d03560f6c5519ad255ac85449980cafab38e2b594d40ca380ed502d536ad",
+    "paper/tables/generated/tab_message_family.provenance.json": "95855397ed0187cd2e8e03e465c3889b914056f75aaed4110fbe4694cd2686f1"
+  },
+  "generator": "scripts/generate_tables.py",
+  "generator_sha256": "246f47cec624ae9ddf5c9f3a8e0dd13767bef8236400f25ca35b4fe529957221"
+}

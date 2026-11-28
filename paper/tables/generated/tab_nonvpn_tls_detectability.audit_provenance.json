@@ -1,0 +1,30 @@
+{
+  "table": "tab_nonvpn_tls_detectability.tex",
+  "table_path": "FHAM_Elsevier_SPIC/01_MAIN_MANUSCRIPT/02_REVISION_SOURCE/tab_nonvpn_tls_detectability.tex",
+  "table_sha256": "a57f8509d485f30a36b8da7fcf3b9679d4a27fec77f0d26e2e51a6c904c80b08",
+  "audit_date": "2026-11-24",
+  "audit_type": "fold_summary_crosswalk",
+  "audit_status": "Fold rows and mean recalculated from CV summary; capture groups and flows external source.",
+  "input_files": [
+    "results/nonvpn_tls_detectability_cv.csv",
+    "results/nonvpn_tls_flow_features.csv",
+    "results/nonvpn_tls_flow_features_eval.csv",
+    "results/nonvpn_tls_shape_template_groups.txt"
+  ],
+  "input_sha256": {
+    "results/nonvpn_tls_detectability_cv.csv": "5b056c7039912e66c2656945e61ae3014edba04b195db803ec841c3e8caec83d",
+    "results/nonvpn_tls_flow_features.csv": "8f67eaf15855cdbb8c746a01953e9370683406381e2ea9756bc2e10836e0c76d",
+    "results/nonvpn_tls_flow_features_eval.csv": "c3158d560fe060dae5b6a7875e8262d087e780646b9d3bf3f42b90a3905ffd49",
+    "results/nonvpn_tls_shape_template_groups.txt": "3cc808005dd680dfd105b2a8d42f31a40e73851cf1f91171d701675b5beaa130"
+  },
+  "supporting_files": [
+    "reports/nonvpn_tls_detectability.md",
+    "scripts/evaluate_nonvpn_tls_detectability.py"
+  ],
+  "supporting_sha256": {
+    "reports/nonvpn_tls_detectability.md": "0b414e7add174956632c23c4baedd5048a22eee464569213e1f56ac235175a2d",
+    "scripts/evaluate_nonvpn_tls_detectability.py": "b910155cf5b1f68161acf8bb0004a86e420fe76ec11eb42a98045b4ad83eabb6"
+  },
+  "protocol_files": [],
+  "rendered_by": "No new table generator; retained TeX was crosswalked to the stated aggregate outputs and report."
+}

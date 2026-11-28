@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 
 import numpy as np
-from PIL import Image
 
 
 @dataclass(frozen=True)
@@ -25,6 +24,8 @@ class AbdulsattarMethod:
         self.stride = 6 if overlapping else 18
         self.lookup_table = {}
         self.image_shape = None
+        self._lookup_source_image = None
+        self._lookup_source_snapshot = None
 
     @staticmethod
     def _arrangement_four_hashes(image, stride):
@@ -51,6 +52,9 @@ class AbdulsattarMethod:
         return hashes
 
     def build_lookup_table(self, image):
+        image = np.asarray(image)
+        if image.ndim != 2:
+            raise ValueError("image must be a two-dimensional grayscale array")
         self.image_shape = tuple(image.shape)
         self.lookup_table = {}
         hashes = self._arrangement_four_hashes(image, self.stride)
@@ -59,6 +63,8 @@ class AbdulsattarMethod:
             self.lookup_table.setdefault(value, []).append(
                 AbdulsattarLocation(column * self.stride, row * self.stride)
             )
+        self._lookup_source_image = image
+        self._lookup_source_snapshot = image.copy()
         return self.capacity
 
     @property
@@ -66,7 +72,19 @@ class AbdulsattarMethod:
         return sum(len(locations) for locations in self.lookup_table.values())
 
     def embed(self, message, image):
-        if not self.lookup_table:
+        image = np.asarray(image)
+        if image.ndim != 2:
+            raise ValueError("image must be a two-dimensional grayscale array")
+        if (
+            not self.lookup_table
+            or (
+                self._lookup_source_image is not None
+                and (
+                    self._lookup_source_image.shape != image.shape
+                    or not np.array_equal(self._lookup_source_snapshot, image)
+                )
+            )
+        ):
             self.build_lookup_table(image)
         remaining = {
             value: list(locations) for value, locations in self.lookup_table.items()
@@ -80,12 +98,13 @@ class AbdulsattarMethod:
         return AbdulsattarAssignment(self.image_shape, self.block_size, selected)
 
     def extract(self, assignment, image):
+        image = np.asarray(image)
+        if image.ndim != 2:
+            raise ValueError("image must be a two-dimensional grayscale array")
         if tuple(image.shape) != assignment.image_shape:
-            image = np.asarray(
-                Image.fromarray(image).resize(
-                    (assignment.image_shape[1], assignment.image_shape[0]),
-                    Image.Resampling.LANCZOS,
-                )
+            raise ValueError(
+                "received image shape differs from assignment; explicit "
+                "registration or synchronization is required"
             )
         characters = []
         for location in assignment.locations:

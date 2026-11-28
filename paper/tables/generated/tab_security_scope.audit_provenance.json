@@ -1,0 +1,14 @@
+{
+  "table": "tab_security_scope.tex",
+  "table_path": "FHAM_Elsevier_SPIC/01_MAIN_MANUSCRIPT/02_REVISION_SOURCE/tab_security_scope.tex",
+  "table_sha256": "bae466486ad42df29ea0477383f8327fbc04ab128db354196755ba8f035929b5",
+  "audit_date": "2026-11-24",
+  "audit_type": "conceptual_no_measurement",
+  "audit_status": "Conceptual threat-model table; no empirical numeric claim.",
+  "input_files": [],
+  "input_sha256": {},
+  "supporting_files": [],
+  "supporting_sha256": {},
+  "protocol_files": [],
+  "rendered_by": "No new table generator; retained TeX was crosswalked to the stated aggregate outputs and report."
+}

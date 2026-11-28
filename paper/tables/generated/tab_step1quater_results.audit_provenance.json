@@ -1,0 +1,41 @@
+{
+  "table": "tab_step1quater_results.tex",
+  "table_path": "FHAM_Elsevier_SPIC/01_MAIN_MANUSCRIPT/02_REVISION_SOURCE/tab_step1quater_results.tex",
+  "table_sha256": "869289ec5a7011bc6ad4601d9fc4ac7d0e59aaaca51b81d834b7dd197e41123e",
+  "audit_date": "2026-11-24",
+  "audit_type": "preregistered_cluster_bootstrap_crosswalk",
+  "audit_status": "Exact-message point estimates are macro-averaged across 12 frozen messages; confidence intervals use the preregistered 10,000-replicate source-cover bootstrap with m=2 candidate draws. G-Q4 uses the cover-bootstrap lower bounds and macro point gaps; independent F-C contrast intervals can extend beyond five points.",
+  "input_files": [
+    "results/stability_step1/step1quater/run/E_validation/E_cover_message_outcomes.csv.gz",
+    "results/stability_step1/step1quater/run/E_validation/E_cluster_bootstrap_summary.csv",
+    "results/stability_step1/step1quater/run/C_final/C_cover_message_outcomes.csv.gz",
+    "results/stability_step1/step1quater/run/C_final/C_cluster_bootstrap_summary.csv",
+    "results/stability_step1/step1quater/run/F_final/F_cover_message_outcomes.csv.gz",
+    "results/stability_step1/step1quater/run/F_final/F_cluster_bootstrap_summary.csv",
+    "results/stability_step1/step1quater/run/GQ4_decision.json",
+    "results/stability_step1/step1quater/run/GQ4_cluster_bootstrap_contrast.json"
+  ],
+  "input_sha256": {
+    "results/stability_step1/step1quater/run/E_validation/E_cover_message_outcomes.csv.gz": "77876df482a8a4ab55ea3a2a5f725ca9324dabdf555844ed2dfa6301c5aff175",
+    "results/stability_step1/step1quater/run/C_final/C_cluster_bootstrap_summary.csv": "c360e049e76072d4cdf77b5c7cab24aaf483702d725814935723fba96f4f141c",
+    "results/stability_step1/step1quater/run/F_final/F_cluster_bootstrap_summary.csv": "2fc2d194f6879f1ff9a03db65aef28d820e7bac9940885a13bbcff1cdd03055e",
+    "results/stability_step1/step1quater/run/C_final/C_cover_message_outcomes.csv.gz": "1cd5108b4a0c186f801da2bd37f0bdabbae4128a5bb087d1e88bfaa7923eb847",
+    "results/stability_step1/step1quater/run/GQ4_decision.json": "f0c2cd4cf038b8da39ce97191c20c34a90a940a1359f71b6934adaaa09b710e8",
+    "results/stability_step1/step1quater/run/E_validation/E_cluster_bootstrap_summary.csv": "ac816d0de65947f97ddb81fa6e05a5cbc9d064df965befd1089f4054b03410fe",
+    "results/stability_step1/step1quater/run/GQ4_cluster_bootstrap_contrast.json": "f4de5c209d2762e014d2363df76803b0fb81c4293602e2ad1f4d31da2f0fa7fd",
+    "results/stability_step1/step1quater/run/F_final/F_cover_message_outcomes.csv.gz": "acccda5138c4f619839d1693c8780b8e3d89d466217f14784c8a16bc6835f89e"
+  },
+  "supporting_files": [
+    "results/stability_step1/step1quater/rapport_final_fr.md",
+    "scripts/bootstrap_step1quater_final.py"
+  ],
+  "supporting_sha256": {
+    "results/stability_step1/step1quater/rapport_final_fr.md": "78f9b6c79ccef88b386f3e88b313dc42620aff8c7f1808180e49d0af9245fb08",
+    "scripts/bootstrap_step1quater_final.py": "31df99d1f95e4e2e7e3b851f44a3799c3472da0860b43056f4ac0a9f4b592289"
+  },
+  "protocol_files": [
+    "protocols/FHAM_etape_1quater_preregistre.md",
+    "protocols/FHAM_etape_1quater_clarification_preouverture_C_F_2026-11-21.md"
+  ],
+  "rendered_by": "Manuscript table retained as a transparent presentation of the final report and cover-cluster outputs; no numerical experiment was rerun for this table."
+}

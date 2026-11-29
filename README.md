@@ -23,7 +23,7 @@ The article and its reviewer-response package are in [`submission/SPIC_revision_
 
 Create a Python environment from `requirements.txt`, then run the documented test suite and experiment entry points in the release README. The supplied data and results archive contains redistributable inputs, manifests, raw and processed outputs, and supporting evidence. BOSSBase, BOWS2, COCO, and packet-capture datasets remain subject to their original distributors' terms; acquisition and SHA-256 verification instructions are provided with the supplementary methods.
 
-An archival DOI for the software release will be added after the authors complete its Zenodo deposition.
+The v1.0.1 software artifact is archived at Zenodo ([10.5281/zenodo.24650820](https://doi.org/10.5281/zenodo.24650820)).
 
 ## Authors
 

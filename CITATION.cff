@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
-title: "FHAM: A Formal Bounded Assignment Model for Intra-Cover Hash Mapping (reproducible artefact)"
+title: "Bounded Intra-Cover Hash Assignment for Coverless Image Steganography"
 type: software
 authors:
   - family-names: Mindja
@@ -24,7 +24,7 @@ authors:
 repository-code: "https://github.com/EkodeckStephane/FHAM"
 license: MIT
 version: 1.0.0
-date-released: "2026-07-08"
+date-released: "2026-11-29"
 keywords:
   - coverless steganography
   - intra-cover mapping

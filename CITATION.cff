@@ -22,9 +22,9 @@ authors:
     given-names: René
     email: ndoundam@gmail.com
 repository-code: "https://github.com/EkodeckStephane/FHAM"
-doi: "10.5281/zenodo.24650820"
+doi: "10.5281/zenodo.24660588"
 license: MIT
-version: 1.0.1
+version: 1.0.2
 date-released: "2026-11-29"
 keywords:
   - coverless steganography

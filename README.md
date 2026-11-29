@@ -23,7 +23,7 @@ The code, test suite, and experiment scripts are distributed through the [GitHub
 
 Create a Python environment from `requirements.txt`, then run the documented test suite and experiment entry points. Experiment inputs and outputs retained in this repository are accompanied by provenance and SHA-256 evidence where available. BOSSBase, BOWS2, COCO, and packet-capture datasets remain subject to their original distributors' terms; acquisition instructions identify the applicable sources.
 
-The v1.0.1 software artifact is archived at Zenodo ([10.5281/zenodo.24650820](https://doi.org/10.5281/zenodo.24650820)). That version-specific archive is separate from this GitHub repository.
+The latest software-only reproducibility artifact, FHAM v1.0.2, is archived at Zenodo ([10.5281/zenodo.24660588](https://doi.org/10.5281/zenodo.24660588)). Its deposit contains the software and reproducibility code; journal-submission documents remain outside the public software repository.
 
 ## Authors
 

@@ -2,7 +2,7 @@
 
 FHAM (Flexible Hash-to-ASCII Mapping) is an assignment layer for mapping-based coverless image steganography. It assigns message symbols injectively to hash locations in a shared, unchanged reference image, subject to a bounded residual. An external authenticated record carries the location and residual information needed for reconstruction; the image alone does not contain the message.
 
-The repository provides the implementation, tests, experiment configurations, and supporting evidence for the manuscript *Bounded Intra-Cover Hash Assignment for Coverless Image Steganography*, submitted to *Signal Processing: Image Communication* (manuscript IMAGE-D-26-01586).
+The repository provides the FHAM implementation, tests, experiment configurations, and supporting evidence. The manuscript *Bounded Intra-Cover Hash Assignment for Coverless Image Steganography* is under review as a subscription article at *Signal Processing: Image Communication* (IMAGE-D-26-01586). Journal-submission files (article PDFs and LaTeX sources, reviewer responses, cover letters, marked comparisons, and supplementary documents) are not hosted in this public software repository.
 
 ## Scientific scope
 
@@ -17,13 +17,13 @@ FHAM studies the combinatorial assignment between message values and descriptor-
 - A post hoc audit found a measurable cover-selection bias for one fixed catalogue and selection policy (catalogue-identity AUC 0.562). This exploratory result is not a general pixel-based steganalysis benchmark.
 - Tested transport profiles remain distinguishable under some evaluated feature sets; the reported detection results apply to the specified local profiles and captured traffic.
 
-The article and its reviewer-response package are in [`submission/SPIC_revision_2026-11/`](submission/SPIC_revision_2026-11/). The code, test suite, and experiment scripts are published in the [FHAM v1.0.1 GitHub release](https://github.com/EkodeckStephane/FHAM/releases/tag/v1.0.1). Supplementary files contain methods, data, results, and provenance; executable source code is distributed through the repository release.
+The code, test suite, and experiment scripts are distributed through the [GitHub releases](https://github.com/EkodeckStephane/FHAM/releases). Journal-submission documents are kept outside this repository.
 
 ## Reproduction
 
-Create a Python environment from `requirements.txt`, then run the documented test suite and experiment entry points in the release README. The supplied data and results archive contains redistributable inputs, manifests, raw and processed outputs, and supporting evidence. BOSSBase, BOWS2, COCO, and packet-capture datasets remain subject to their original distributors' terms; acquisition and SHA-256 verification instructions are provided with the supplementary methods.
+Create a Python environment from `requirements.txt`, then run the documented test suite and experiment entry points. Experiment inputs and outputs retained in this repository are accompanied by provenance and SHA-256 evidence where available. BOSSBase, BOWS2, COCO, and packet-capture datasets remain subject to their original distributors' terms; acquisition instructions identify the applicable sources.
 
-The v1.0.1 software artifact is archived at Zenodo ([10.5281/zenodo.24650820](https://doi.org/10.5281/zenodo.24650820)).
+The v1.0.1 software artifact is archived at Zenodo ([10.5281/zenodo.24650820](https://doi.org/10.5281/zenodo.24650820)). That version-specific archive is separate from this GitHub repository.
 
 ## Authors
 

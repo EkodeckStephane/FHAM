@@ -1,0 +1,40 @@
+{
+  "title": "Exploratory interval-Hall predicate timing on evaluated 100-byte cases",
+  "timestamp_utc": "2026-11-29T11:01:19.084075+00:00",
+  "classification": "exploratory implementation benchmark; not a confirmatory experiment",
+  "inputs": {
+    "position_directory": "results\\stability_step1\\step1ter\\step4b_screen",
+    "feasibility_directory": "results\\stability_step1\\step1ter\\step4b_ceiling",
+    "message_families": [
+      "adversarial_repeated",
+      "natural_text",
+      "printable_ascii",
+      "uniform_bytes"
+    ],
+    "position_files_available": 100,
+    "cover_descriptor_pairs": 200
+  },
+  "method": {
+    "alphabet_size": 256,
+    "worst_case_intervals_per_decision": 32896,
+    "repetitions_per_case": 30,
+    "cases_checked_against_recorded_feasibility": 7200,
+    "predicate_calls": 216000,
+    "implementation": "NumPy vectorized prefix-sum interval demand and expanded supply; all interval inequalities are checked",
+    "scope": "feasibility predicate only; excludes feature extraction, codebook construction, assignment optimization, serialization, and decoding"
+  },
+  "timing_ns_per_case": {
+    "median": 21533.333333333332,
+    "p95": 27200.166666666664,
+    "mean": 22232.641666666666,
+    "aggregate_seconds": 4.8022506
+  },
+  "environment": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "2.4.6"
+  },
+  "recorded_feasibility_agreement": "7200/7200",
+  "existing_results_modified": false,
+  "interpretation_limit": "Timing is machine-specific and exploratory; it does not establish an end-to-end speedup over the assignment solver."
+}

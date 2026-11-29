@@ -23,7 +23,7 @@ authors:
     email: ndoundam@gmail.com
 repository-code: "https://github.com/EkodeckStephane/FHAM"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 date-released: "2026-11-29"
 keywords:
   - coverless steganography

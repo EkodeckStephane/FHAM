@@ -17,7 +17,7 @@ FHAM studies the combinatorial assignment between message values and descriptor-
 - A post hoc audit found a measurable cover-selection bias for one fixed catalogue and selection policy (catalogue-identity AUC 0.562). This exploratory result is not a general pixel-based steganalysis benchmark.
 - Tested transport profiles remain distinguishable under some evaluated feature sets; the reported detection results apply to the specified local profiles and captured traffic.
 
-The article and its reviewer-response package are in [`submission/SPIC_revision_2026-11/`](submission/SPIC_revision_2026-11/). The code, test suite, and experiment scripts are published in the [FHAM v1.0.0 GitHub release](https://github.com/EkodeckStephane/FHAM/releases/tag/v1.0.0). Supplementary files contain methods, data, results, and provenance; executable source code is distributed through the repository release.
+The article and its reviewer-response package are in [`submission/SPIC_revision_2026-11/`](submission/SPIC_revision_2026-11/). The code, test suite, and experiment scripts are published in the [FHAM v1.0.1 GitHub release](https://github.com/EkodeckStephane/FHAM/releases/tag/v1.0.1). Supplementary files contain methods, data, results, and provenance; executable source code is distributed through the repository release.
 
 ## Reproduction
 
